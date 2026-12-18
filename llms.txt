@@ -1,0 +1,46 @@
+# Orphestra™ (https://orphestra.io)
+
+> Private listening rooms, listener % focus insights, silent per-recipient audio watermarks, and automated Ed25519-sealed studio paperwork for music creators, studios, managers, and distributors.
+
+## Core Studio & Creator Workflows
+- [Music CPQ Quote & Deal Builder](https://orphestra.io/quote): Configure studio deliverables, optional stems/exclusive-buyout add-ons, upfront deposits, and `Ed25519`-sealed Deal Memos or Beat Licenses in one interactive Quote-to-Cash link (`/q/:dealId`).
+- [Embedded Music Commerce SDK for Platforms](https://orphestra.io/partners): Drop-in 5-line JS widget (`/sdk/orphestra-embed.js`) and `$199`–`$999/mo` multi-tenant API for DAWs, beat marketplaces, distributors, studio CRMs, and publishing platforms.
+- [Sound & Watermark Sandbox](https://orphestra.io/#studio): Audition original vs. `-90.3 dBFS` watermarked audio live in browser (`Difference Only` phase-null monitor), embed per-recipient watermarks locally with zero file upload, and test leak extraction.
+- [Private Listening Rooms, Pitch Rosters & WAV Escrow](https://orphestra.io/deliver): Share untagged full-length browser streams (`$0` free links), pitch up to 50 A&R/sync contacts with per-track `% ear-share` and hook-replay focus analytics, or gate untouched 24-bit WAV masters behind Stripe invoice settlement with automatic post-unlock PDF receipts & releases.
+- [Studio Paperwork & E-Signature Generator (.PDF)](https://orphestra.io/paperwork): Free zero-login browser & multi-party e-sign workbench generating 6 Vector PDF 1.4 music documents with locked `termsSha256`, drawn vector ink signatures (`15 U.S.C. § 7001` E-SIGN & UETA), and Page 2 Certificates of Electronic Execution sealed with RFC 8032 `Ed25519`:
+  1. **Paid Commercial Invoice & Master Release (`invoice_release`)**: Zero-balance AP/tax invoice + Work-Made-for-Hire & fallback `17 U.S.C. § 204(a)` Copyright Assignment (closing the Circular 30 sound-recording gap) + injunctive-relief waiver.
+  2. **Beat License & Distributor Proof-of-Rights (`beat_license`)**: Non-Exclusive Lease (stream caps, `"Prod. by"` credit, mandatory YouTube Content ID opt-out) or Exclusive Buyout (with prior-lease carve-out) for DistroKid, TuneCore, and UnitedMasters 3-day holds.
+  3. **Studio Service Deal Memo (`deal_memo`)**: Pre-session 50% deposit, revision cap, kill fee, 90-day archival window, and conditional IP retention until paid.
+  4. **Technical Master & One-Stop Spec Sheet (`master_spec`)**: Auto-parses 16/24-bit Extensible & 32-bit Float RIFF/WAVE headers (`sample rate`, `peak/RMS dBFS`, `~BPM`, `SHA-256`) + Guild of Music Supervisors (GMS) One-Stop metadata surviving WAV ID3 tag stripping.
+  5. **Songwriter Split Sheet & Master LOD (`split_lod`)**: `100.00%`-validated composition splits (`Legal Name`, `PRO`, `9–11 digit IPI/CAE`, `Publisher`) for The MLC/PROs + Distributor & SoundExchange Featured-Artist `%` Letter of Direction schedule.
+  6. **Forensic Custody & § 512(c)(3) DMCA Packet (`custody_dmca`)**: Prior-art `SHA-256` commitment, W3C `TDM-Reservation: 1` AI opt-out (`EU AI Act Art. 53(1)(c)`), and signed statutory takedown notice.
+- [Trace a Leaked Clip & Verify Certificates](https://orphestra.io/verify): Identify which recipient copy leaked from MP3 rips, WhatsApp/Discord voice notes, 3.5s snippets, or speaker recordings, and verify `Ed25519` dossiers and Focus Scorecards.
+
+## Developer API, Claude & OpenAI Connectors, Studio Integrations & Specs
+- [Claude, OpenAI & Studio Tool Integrations Hub](https://orphestra.io/integrations): 1-click Anthropic Claude Desktop Extension ([`orphestra.mcpb`](https://orphestra.io/integrations/orphestra.mcpb) v0.3), Claude.ai Remote Connector, OpenAI / ChatGPT Remote MCP Connector (`https://orphestra.io/api/orphestra/mcp?policy=openai`) & [Custom GPT Actions OpenAPI 3.1 Schema](https://orphestra.io/integrations/openai-gpt-actions.json), Notion/Coda oEmbed 1.0 (`/api/orphestra/v1/oembed`), Slack `/orphestra` Slash Command (`/api/orphestra/v1/integrations/slack/command`), Zapier/Make/n8n Session Pack Webhook (`/api/orphestra/v1/integrations/automation/create-session-pack` + [`orphestra-n8n-workflow.json`](https://orphestra.io/integrations/orphestra-n8n-workflow.json)), [Airtable Catalog Script](https://orphestra.io/integrations/orphestra-airtable-extension.js), and [Google Sheets Formula](https://orphestra.io/integrations/orphestra-google-sheets.gs).
+- [Remote Streamable-HTTP MCP Server](https://orphestra.io/api/orphestra/mcp): Connect Claude.ai, Claude Code (`claude mcp add --transport http orphestra https://orphestra.io/api/orphestra/mcp`), ChatGPT (`?policy=openai`), Cursor, Antigravity, or Windsurf directly to 18 live Orphestra music commerce & execution tools (with optional `Authorization: Bearer <wks_... | orph_...>` workspace/Pro entitlement forwarding) plus the SEP-1865 MCP App UI (`ui://orphestra/commerce-studio.html`).
+- [Agent SKILL.md](https://orphestra.io/SKILL.md) & [MCP Discovery Manifest](https://orphestra.io/.well-known/mcp.json) & [A2A Agent Card](https://orphestra.io/.well-known/agent.json): Drop-in skill instructions and discovery manifests for autonomous coding agents.
+- [Zero-Dependency ESM SDK](https://orphestra.io/sdk/orphestra.mjs) ([TypeScript `.d.ts`](https://orphestra.io/sdk/orphestra.d.ts)), [Local Stdio MCP Bridge](https://orphestra.io/mcp/orphestra-mcp.mjs), & npm package (`npx -y orphestra-mcp`).
+- [Interactive Developer API Playground](https://orphestra.io/developers): Issue a free sandbox key (`100 tracks/mo`, `$0`) and run live MCP, split math, WAV QC, stateless PDF rendering, e-sign envelope, and audio watermark calls.
+- [OpenAPI 3.1.0 Specification](https://orphestra.io/openapi.json): Full REST schema covering `/mcp`, `/v1/templates`, `/v1/splits/validate`, `/v1/audio/inspect`, `/v1/envelopes/bundle`, `/v1/envelopes/render-pdf`, `/v1/envelopes`, `/v1/embed`, `/v1/detect`, and `/v1/deliveries`.
+- [Full Technical & Agent Reference](https://orphestra.io/llms-full.txt): Complete cURL/JSON payloads, MCP JSON-RPC examples, CLI commands, and 11-vector FFmpeg survival benchmarks.
+- [Orphestra Drop™ DAW Bounce CLI](https://orphestra.io/cli/orphestra-drop.mjs) & [1-Line Installer (`install.sh`)](https://orphestra.io/cli/install.sh): Zero-dependency Node.js 18+ CLI (`watch`, `send`, `paperwork`, `quote`, `qc`, `install-macos-action`) plus automated setup for REAPER, SoundFlow, and macOS Finder Quick Actions (`--dry-run` supported).
+- [REAPER ReaScript & ReaPack](https://orphestra.io/integrations/reaper/index.xml), [Pro Tools SoundFlow Package](https://orphestra.io/integrations/soundflow/package.json), & [DAW Timeline Marker Export API](https://orphestra.io/openapi.json): Upload bounces from inside REAPER/Pro Tools, convert client timestamped mix notes to `REAPER .csv`, binary `MIDI .mid`, or `Pro Tools .txt` markers (`/api/orphestra/v1/rooms/markers/export`), and auto-unlock masters on QuickBooks/HoneyBook/Dubsado `invoice-paid` webhooks (`/api/orphestra/v1/integrations/accounting/invoice-paid`).
+
+## Guides, Case Studies & Free Utilities
+- [When a 48 kHz Track Costs $0.10, Human Music Becomes Worth More (Google Lyria 4 Case Study)](https://orphestra.io/guides/google-lyria-4-and-the-value-of-human-music)
+- [Workflow Case Studies (Mixing, Producers, Sync & Distributors)](https://orphestra.io/case-studies)
+- [Unified Music Quote-to-Cash vs. Fragmented Studio Point Tools](https://orphestra.io/compare/music-quote-to-cash-vs-point-tools)
+- [The 6 Documents Every Musician & Client Needs (2026 Studio Reference)](https://orphestra.io/guides/music-producer-and-client-paperwork-guide)
+- [For Mixing & Mastering Engineers](https://orphestra.io/for-mixing-engineers)
+- [For Record Labels, Managers & Sync Agencies](https://orphestra.io/for-labels-and-managers)
+- [For Music Distributors (500-Track Pre-DSP QC Pilot)](https://orphestra.io/for-distributors)
+- [True-Lossless WAV, Fake MP3 Upscale & Apple Digital Masters Headroom Checker](https://orphestra.io/tools/lossless-wav-checker)
+- [100.00% Music Split Sheet & SoundExchange Producer Points Calculator (.PDF)](https://orphestra.io/tools/music-split-sheet-and-soundexchange-calculator)
+- [Studio Fee & Gross-Up Calculator](https://orphestra.io/tools/stripe-fee-calculator-for-studios)
+- [How to Protect Unreleased Music from Leaks](https://orphestra.io/guides/protect-unreleased-music-from-leaks)
+- [How to Prove Beat Ownership Before Copyright Registration](https://orphestra.io/guides/how-to-prove-beat-ownership-before-copyright-registration)
+- [EU AI Act Art. 53 & W3C TDM Music Catalog Opt-Out Guide](https://orphestra.io/guides/eu-ai-act-music-opt-out-tdm-guide)
+
+## Legal Scope
+Orphestra™ templates, watermarks, and `Ed25519`-sealed execution certificates provide standardized operational paperwork and cryptographic audit records; Orphestra is not a law firm and is not a substitute for U.S. Copyright Office registration (`copyright.gov`) under `17 U.S.C. § 411(a)`.

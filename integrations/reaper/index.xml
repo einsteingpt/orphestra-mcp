@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<index version="1" name="Orphestra Studio Tools">
+  <category name="Delivery &amp; QC">
+    <reapack name="Orphestra_Upload_And_Paywall.lua" type="script" desc="Upload latest REAPER render to Orphestra watermarked paywall room">
+      <version name="1.0.0" author="Orphestra" time="2026-12-18T20:35:00Z">
+        <changelog><![CDATA[Initial release: uploads WAV/AIFF/FLAC/MP3 renders via orphestra-drop.mjs, copies room URL to clipboard, and documents Region/Marker CSV import.]]></changelog>
+        <source main="main">https://orphestra.io/integrations/reaper/Orphestra_Upload_And_Paywall.lua</source>
+      </version>
+    </reapack>
+  </category>
+</index>

@@ -1,0 +1,310 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Orphestra Music Business & Provenance Actions",
+    "version": "1.6.0",
+    "description": "Configure music studio quotes, validate 100.00% PRO/MLC & SoundExchange royalty splits, create Stage-0 24-bit stem intakes, render music contracts, and mint RFC 8032 Ed25519 e-signature links."
+  },
+  "servers": [
+    {
+      "url": "https://orphestra.io/api/orphestra"
+    }
+  ],
+  "paths": {
+    "/v1/deals/presets": {
+      "get": {
+        "operationId": "listMusicQuotePresets",
+        "summary": "List configurable Music CPQ quote templates and default add-ons.",
+        "description": "Returns presets for Mix & Master sessions, Beat Licenses/Buyouts, and Custom Production deals.",
+        "x-openai-isConsequential": false,
+        "responses": {
+          "200": {
+            "description": "Available Music CPQ presets.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/deals": {
+      "post": {
+        "operationId": "createMusicStudioQuote",
+        "summary": "Create an interactive Music CPQ quote link with optional client add-ons.",
+        "description": "Creates a shareable /q/deal_... link where the client selects optional stems/upgrades and co-signs an Ed25519 agreement.",
+        "x-openai-isConsequential": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["projectTitle"],
+                "properties": {
+                  "dealType": {
+                    "type": "string",
+                    "enum": ["mix_master_cpq", "beat_license_cpq", "custom_production_cpq"],
+                    "description": "Commercial preset type."
+                  },
+                  "projectTitle": {
+                    "type": "string",
+                    "description": "Song, EP, or album project title."
+                  },
+                  "studioName": {
+                    "type": "string",
+                    "description": "Engineer, producer, or originating studio name."
+                  },
+                  "clientName": {
+                    "type": "string",
+                    "description": "Client artist, management, or record label name."
+                  },
+                  "baseFeeUsd": {
+                    "type": "number",
+                    "description": "Base deliverable fee in USD (e.g. 500)."
+                  },
+                  "depositPct": {
+                    "type": "number",
+                    "description": "Upfront deposit percentage (0, 50, or 100)."
+                  },
+                  "includedRevisions": {
+                    "type": "integer",
+                    "description": "Included mix or production revision rounds."
+                  },
+                  "masterPointsPct": {
+                    "type": "number",
+                    "description": "Optional gross producer master points percentage for SoundExchange LOD."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created Music CPQ quote with client share URL.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/deals/{dealId}": {
+      "get": {
+        "operationId": "getMusicStudioQuoteStatus",
+        "summary": "Fetch live Quote-to-Cash stage, selected deliverables, and contract status.",
+        "description": "Returns current stage (quoted, contracted, approved, collected, delivered, verified) and linked stem intake or PDF URLs.",
+        "x-openai-isConsequential": false,
+        "parameters": [
+          {
+            "name": "dealId",
+            "in": "path",
+            "required": true,
+            "description": "Deal quote identifier starting with deal_.",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current Music CPQ deal state.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/splits/validate": {
+      "post": {
+        "operationId": "validateSongwriterRoyaltySplits",
+        "summary": "Validate 100.00% basis-point songwriter splits and SoundExchange LOD math.",
+        "description": "Auto-balances 33.33% rounding remainders to exact 10,000 bps and converts producer master points to SoundExchange 45% Featured Artist share.",
+        "x-openai-isConsequential": false,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["writers"],
+                "properties": {
+                  "trackTitle": { "type": "string" },
+                  "artistName": { "type": "string" },
+                  "isrc": { "type": "string" },
+                  "masterPointsPct": {
+                    "type": "number",
+                    "description": "Gross producer master points percentage (e.g. 4 converts to 8.89% SoundExchange)."
+                  },
+                  "writers": {
+                    "type": "array",
+                    "description": "Co-writers and publishing split percentages.",
+                    "items": {
+                      "type": "object",
+                      "required": ["name", "splitPct"],
+                      "properties": {
+                        "name": { "type": "string" },
+                        "role": { "type": "string" },
+                        "pro": { "type": "string" },
+                        "ipi": { "type": "string" },
+                        "splitPct": { "type": "number" },
+                        "email": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Basis-point split validation and SoundExchange schedule.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/intakes": {
+      "post": {
+        "operationId": "createPreSessionStemIntake",
+        "summary": "Create a Stage-0 24-bit stem intake room with Deal Memo and 50% deposit gate.",
+        "description": "Mints a /i/intk_... link that checks client dry WAV stems for 16 kHz fake-MP3 upscales, clipping, and sample-rate mismatches.",
+        "x-openai-isConsequential": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["projectTitle"],
+                "properties": {
+                  "projectTitle": { "type": "string" },
+                  "studioName": { "type": "string" },
+                  "clientName": { "type": "string" },
+                  "quotedFeeUsd": { "type": "number" },
+                  "depositPct": { "type": "number" },
+                  "includedRevisions": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created Stage-0 stem intake room.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates": {
+      "get": {
+        "operationId": "listMusicContractTemplates",
+        "summary": "List all 6 music legal & technical contract schemas.",
+        "description": "Covers invoice_release, beat_license, deal_memo, master_spec, split_lod, and custody_dmca.",
+        "x-openai-isConsequential": false,
+        "responses": {
+          "200": {
+            "description": "Template catalog and statutory citations.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/envelopes": {
+      "post": {
+        "operationId": "createMusicEsignEnvelope",
+        "summary": "Create a multi-party E-SIGN music contract with Ed25519 completion seal.",
+        "description": "Locks canonical termsSha256 and returns per-party browser signing links plus live vector PDF URL.",
+        "x-openai-isConsequential": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["docType", "payload"],
+                "properties": {
+                  "docType": {
+                    "type": "string",
+                    "enum": ["invoice_release", "beat_license", "deal_memo", "master_spec", "split_lod", "custody_dmca"]
+                  },
+                  "payload": {
+                    "type": "object",
+                    "description": "Contract fields including delivery.trackTitle, delivery.artistName, delivery.recipientTag, or writers."
+                  },
+                  "signers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": { "type": "string" },
+                        "name": { "type": "string" },
+                        "email": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created agreement envelope and signer links.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/envelopes/{envelopeId}": {
+      "get": {
+        "operationId": "getMusicEnvelopeStatus",
+        "summary": "Check signature progress and Ed25519 seal for an agreement envelope.",
+        "description": "Returns signer statuses, audit trail, and RFC 8032 Ed25519 completion seal.",
+        "x-openai-isConsequential": false,
+        "parameters": [
+          {
+            "name": "envelopeId",
+            "in": "path",
+            "required": true,
+            "description": "Envelope identifier starting with env_.",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Envelope status and Ed25519 seal.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Orphestra Studio Booking -> CPQ Quote, 24-Bit Stem Intake & Slack Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "studio-booking-booked",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Booking Webhook (Calendly / Stripe / Typeform)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://orphestra.io/api/orphestra/v1/integrations/automation/create-session-pack",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"project_title\": {{ JSON.stringify($json.project_title || \"New Mix Session\") }},\n  \"studio_name\": {{ JSON.stringify($json.studio_name || \"My Studio\") }},\n  \"client_name\": {{ JSON.stringify($json.client_name || \"Client Artist\") }},\n  \"client_email\": {{ JSON.stringify($json.client_email || \"\") }},\n  \"fee_usd\": {{ Number($json.fee_usd || 500) }},\n  \"deposit_pct\": 50\n}",
+        "options": {}
+      },
+      "id": "2",
+      "name": "Create Orphestra Quote + 24-Bit Stem Intake + Deal Memo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [540, 300]
+    }
+  ],
+  "connections": {
+    "Booking Webhook (Calendly / Stripe / Typeform)": {
+      "main": [
+        [
+          {
+            "node": "Create Orphestra Quote + 24-Bit Stem Intake + Deal Memo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

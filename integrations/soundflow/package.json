@@ -1,0 +1,20 @@
+{
+  "name": "Orphestra for Pro Tools",
+  "id": "io.orphestra.soundflow.protools",
+  "version": "1.0.0",
+  "author": "Orphestra (https://orphestra.io)",
+  "description": "One-button SoundFlow deck commands for Avid Pro Tools: upload latest Bounced Files WAV to a watermarked Orphestra paywall room, and download client timestamped mix notes as a Standard MIDI Marker file (.mid) ready for Pro Tools import.",
+  "homepage": "https://orphestra.io/integrations",
+  "commands": [
+    {
+      "id": "bounce-to-paywall",
+      "name": "Bounce -> Orphestra Paywall Room",
+      "script": "Orphestra_Bounce_To_Paywall.js"
+    },
+    {
+      "id": "fetch-room-markers",
+      "name": "Download Client Mix Notes as MIDI Markers",
+      "script": "Orphestra_Fetch_Room_Markers.js"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+# Orphestra™ — Complete Technical, API & Studio Paperwork Reference (llms-full.txt)
+
+Canonical Base URL: https://orphestra.io
+REST API Root: https://orphestra.io/api/orphestra
+Remote MCP Server (Streamable HTTP JSON-RPC 2.0): https://orphestra.io/api/orphestra/mcp
+Agent SKILL.md: https://orphestra.io/SKILL.md
+MCP Discovery Manifest: https://orphestra.io/.well-known/mcp.json
+A2A Agent Card: https://orphestra.io/.well-known/agent.json
+Zero-Dependency ESM SDK: https://orphestra.io/sdk/orphestra.mjs
+OpenAPI 3.1 Spec: https://orphestra.io/openapi.json
+
+---
+
+## 0. Connect Coding Agents via Remote MCP (Claude Code, Cursor, Antigravity, Windsurf)
+
+```bash
+claude mcp add --transport http orphestra https://orphestra.io/api/orphestra/mcp
+```
+Or add to `.mcp.json`:
+```json
+{
+  "mcpServers": {
+    "orphestra": {
+      "url": "https://orphestra.io/api/orphestra/mcp"
+    }
+  }
+}
+```
+Stateless REST helpers (zero auth required):
+- `GET  /api/orphestra/v1/templates` — JSON schemas & statutory citations for all 6 music legal documents.
+- `POST /api/orphestra/v1/splits/validate` — 10,000-bps `100.00%` PRO/MLC co-writer split validator + auto-balancer (`33.33/33.33/33.33 -> 33.34/33.33/33.33`) + SoundExchange Featured Artist 45% LOD conversion.
+- `POST /api/orphestra/v1/audio/inspect` — RIFF/WAVE/BWF specs, peak/RMS dBFS, SHA-256, and Apple Digital Masters DSP QC (`Content-Type: audio/wav` or JSON `wavBase64`).
+- `POST /api/orphestra/v1/envelopes/bundle` — 1-call multi-document release legal packet (`studio_mix`, `beat_lease`, `co_write`, `full_release`).
+
+---
+
+## 1. Automated Studio Paperwork & E-Signature Execution REST API
+
+Orphestra automates all 6 core music-industry documents required by creators (producers, mixing/mastering engineers, songwriters, session musicians) and clients (artists, indie/major labels, distributors, music supervisors):
+
+Supported `docType` values:
+- `invoice_release` — Paid Commercial Invoice + Belt-and-Suspenders `17 U.S.C. §§ 101 & 204(a)` Work-Made-for-Hire & Fallback Copyright Assignment + Injunctive-Relief Waiver + 2026 Tax Classification ($2,000 Form 1099-NEC / Form 1099-K card carve-out) + SHA-256 Delivery Custody Log.
+- `beat_license` — Non-Exclusive Beat Lease (stream caps, `"Prod. by"` credit, mandatory YouTube Content ID opt-out) or Exclusive Buyout Assignment (with prior-lease carve-out) formatted for DistroKid, TuneCore, Symphonic, and UnitedMasters 3-day ACRCloud holds.
+- `deal_memo` — Pre-session Studio Service Deal Memo (50% deposit, included revision rounds, 25%-50% kill fee, 90-day archival window, conditional IP retention until paid).
+- `master_spec` — Recording Academy P&E Wing Technical Master Spec Sheet (`16/24-bit PCM`, `WAVE_FORMAT_EXTENSIBLE`, `32-bit IEEE Float`, sample peak/RMS dBFS, `~BPM`, ISRC, multi-stem `SHA-256` manifest) + Guild of Music Supervisors (GMS) One-Stop clearance contacts surviving external WAV ID3 stripping.
+- `split_lod` — `100.00%`-validated `17 U.S.C. § 204(a)` Songwriter Composition Split Sheet (Legal Names, PROs, 9-11 digit IPI/CAE numbers, Publishers) + Distributor & SoundExchange `17 U.S.C. § 114` Featured-Artist `%` Letter of Direction schedule.
+- `custody_dmca` — Cryptographic Prior-Art Custody Record + W3C `TDM-Reservation: 1` AI opt-out + 6-element `17 U.S.C. § 512(c)(3)(A)` DMCA Takedown Notice.
+
+### A. Stateless 1-Call PDF Rendering (`POST /api/orphestra/v1/envelopes/render-pdf`)
+```bash
+curl -X POST https://orphestra.io/api/orphestra/v1/envelopes/render-pdf \
+  -H "Content-Type: application/json" \
+  -d '{
+    "docType": "invoice_release",
+    "format": "pdf",
+    "payload": {
+      "trackTitle": "Nocturne — Final Mix",
+      "artistName": "Metro Vane Studio",
+      "recipientTag": "Atlantic A&R — Marcus",
+      "priceUsd": 350,
+      "isPaid": true,
+      "isrc": "US-MV6-26-00104"
+    }
+  }' -o nocturne-release.pdf
+```
+Pass `"format": "json"` to receive `{ ok, docId, filename, termsSha256, byteLength, pdfBase64 }`.
+
+### B. Multi-Party E-Signature Envelope (`POST /api/orphestra/v1/envelopes`)
+Locks canonical `termsSha256`, records optional `firstSignature` (`drawn` normalized `[x, y]` strokes or `typed` legal name + E-SIGN consent), and mints per-party `signerLinks` + live `pdfUrl`:
+```bash
+curl -X POST https://orphestra.io/api/orphestra/v1/envelopes \
+  -H "Content-Type: application/json" \
+  -d '{
+    "docType": "split_lod",
+    "payload": {
+      "trackTitle": "Nocturne",
+      "artistName": "Julian Vane",
+      "recipientTag": "Kira Sora",
+      "isrc": "US-MV6-26-00104",
+      "writers": [
+        { "legalName": "Julian Vane", "role": "Producer / Music", "pro": "BMI", "ipi": "00682419201", "sharePct": 50 },
+        { "legalName": "Kira Sora", "role": "Lyrics & Melody", "pro": "ASCAP", "ipi": "00819204412", "sharePct": 50 }
+      ],
+      "masterParticipants": [
+        { "legalName": "Julian Vane", "role": "Producer / Mixer", "netMasterPointsPct": 4.0, "soundExchangeFeaturedSharePct": 8.89 }
+      ]
+    },
+    "firstSignature": {
+      "slotId": "signer_1",
+      "legalName": "Julian Vane",
+      "signatureMode": "typed",
+      "consentAccepted": true
+    }
+  }'
+```
+
+### C. Counterparty Execution & Offline Ed25519 Verification
+- Counterparty signs via browser UI (`signerLinks[i].shareUrl`) or `POST /api/orphestra/v1/envelopes/{envelopeId}/sign` with `{ slotId, signerToken, legalName, signatureMode, strokes, consentAccepted: true }`.
+- Once `N of N` required signers execute, the envelope transitions to `status: "executed"`, mints an RFC 8032 `Ed25519` seal verifiable against `GET /api/orphestra/v1/envelopes/public-key` (JWK), and `GET /api/orphestra/v1/envelopes/{envelopeId}/pdf` streams the final 2+ page PDF with vector ink and Certificate of Electronic Execution & Audit Trail.
+
+---
+
+## 2. Audio Watermarking, Leak Detection & Listening Room API
+
+- Provision Free Sandbox Key (`100 tracks/mo`, `$0`):
+  `POST /api/orphestra/v1/keys/sandbox` with `{ "email": "dev@studio.com" }`
+- Embed Invisible Per-Recipient Watermark (`GSWM` `-90.3 dBFS` LSB + `GSW2` `818–2,476 Hz` BPSK DSSS):
+  `POST /api/orphestra/v1/embed` (`multipart/form-data`: `audio`, `artistName`, `trackTitle`, `recipientTag`, `isrc`, `returnAudio`)
+- Detect Leaked Clip / Upload-Queue QC Gate:
+  `POST /api/orphestra/v1/detect` (`multipart/form-data`: `audio`) -> returns `recipientTag`, `confidence`, `zScore`, `preReleaseEmbargoBreach`
+- Mint Private Listening / Stripe Escrow Room:
+  `POST /api/orphestra/v1/deliveries`
+- Mint 50-Recipient Pitch Roster Campaign:
+  `POST /api/orphestra/v1/campaigns`
+
+---
+
+## 3. DAW Bounce CLI (`orphestra-drop.mjs`)
+Zero-dependency Node.js 18+ script (`https://orphestra.io/cli/orphestra-drop.mjs`):
+- `node orphestra-drop.mjs paperwork "./Artist - Track.wav" --doc master_spec --studio "Metro Vane"`
+- `node orphestra-drop.mjs paperwork "./Artist - Track.wav" --doc invoice_release --price 350 --envelope`
+- `node orphestra-drop.mjs send "./Artist - Track.wav" --price 350 --pass-fee`
+- `node orphestra-drop.mjs watch ~/Music/Logic/Bounces --studio "Metro Vane" --price 250`
+- `node orphestra-drop.mjs install-macos-action --studio "Metro Vane" --price 350`
+
+### 1-Line Automated Installer (`cli/install.sh`)
+```bash
+curl -fsSL https://orphestra.io/cli/install.sh | bash -s -- --daw all --dry-run
+curl -fsSL https://orphestra.io/cli/install.sh | bash -s -- --daw all --studio "Metro Vane" --price 350
+```
+Targets: `cli`, `reaper`, `soundflow`, `macos-action`, `all`.
+
+### REAPER & Pro Tools SoundFlow Downloads
+- REAPER Lua ReaScript: `https://orphestra.io/integrations/reaper/Orphestra_Upload_And_Paywall.lua`
+- REAPER ReaPack Manifest: `https://orphestra.io/integrations/reaper/index.xml`
+- Pro Tools SoundFlow Package: `https://orphestra.io/integrations/soundflow/package.json`
+- SoundFlow Bounce Upload: `https://orphestra.io/integrations/soundflow/Orphestra_Bounce_To_Paywall.js`
+- SoundFlow Download MIDI Markers: `https://orphestra.io/integrations/soundflow/Orphestra_Fetch_Room_Markers.js`
+
+---
+
+## 4. DAW Timeline Marker Export API (`REAPER .csv`, `MIDI .mid`, `Pro Tools .txt`)
+```bash
+curl -fsSL -X POST https://orphestra.io/api/orphestra/v1/rooms/markers/export \
+  -H "Content-Type: application/json" \
+  -d '{
+    "format": "midi",
+    "trackTitle": "Nocturne Final Mix",
+    "bpm": 120,
+    "sampleRate": 48000,
+    "markers": [
+      { "timestampSec": 62.5, "comment": "Tighten low-end punch", "author": "Client" },
+      { "timestampSec": 115.0, "comment": "Lift vocal 0.5 dB", "author": "A&R" }
+    ]
+  }' -o nocturne-markers.mid
+```
+- `format`: `reaper_csv` (`#,Name,Start,End,Length,Color`), `protools_txt` (`M A R K E R S  L I S T I N G` + sample-accurate refs & SMPTE), or `midi` (binary SMF Format 0 `0xFF 0x06` markers).
+- By room ID: `GET /api/orphestra/v1/rooms/{roomId}/markers?format=midi&bpm=120` (also `reaper_csv`, `protools_txt`, `json`).
+- Pin marker: `POST /api/orphestra/v1/rooms/{roomId}/review-action` with `{ "action": "add_marker", "timestampSec": 62.5, "comment": "...", "actor": "Client" }`.
+
+---
+
+## 5. Accounting / CRM "Invoice Paid -> Auto-Unlock" Webhook
+`POST https://orphestra.io/api/orphestra/v1/integrations/accounting/invoice-paid`
+- Supported triggers: QuickBooks Online, HoneyBook, Dubsado, Xero via Zapier, Make.com, or n8n.
+- Auth (fail-closed, one required): `X-Orphestra-Manage-Token`, owning `Authorization: Bearer wks_...`, or `X-Orphestra-Webhook-Secret`.
+- Body: `{ "provider": "quickbooks", "invoice_id": "QB-1042", "deal_id": "deal_...", "intake_id": "intk_...", "room_id": "deliv_...", "amount_paid_usd": 450 }`.
