@@ -1,6 +1,10 @@
 # Orphestra — Music Commerce, DAW Automation, Audio QC & Provenance MCP
 
+[![Orphestra MCP connector](https://glama.ai/mcp/connectors/io.orphestra/music-engine/badges/score.svg)](https://glama.ai/mcp/connectors/io.orphestra/music-engine)
+
 Remote Streamable-HTTP **Model Context Protocol (MCP)** server (`18` tools + SEP-1865 interactive UI), **1-command DAW integrations** (REAPER ReaScript/ReaPack, Pro Tools SoundFlow, macOS Finder Quick Action, binary SMF MIDI / REAPER CSV / Pro Tools TXT timeline marker exports), zero-dependency CLI & SDK, and OpenAPI 3.1 specs for [`orphestra.io`](https://orphestra.io).
+
+Browse Orphestra's tools, inspect its quality score, or test it live in [Glama MCP Inspector](https://glama.ai/mcp/connectors/io.orphestra/music-engine) (also published on the Official MCP Registry as `io.orphestra/music-engine`).
 
 ## 1. Connect AI Assistants via Remote MCP (Zero Install)
 
