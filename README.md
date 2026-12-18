@@ -1,4 +1,4 @@
-# Orphestra — Music Commerce, DAW Automation, Audio QC & Provenance MCP
+# <img src="./assets/orphestra-icon.png" alt="Orphestra vinyl record logo" width="38" align="absmiddle"> Orphestra — Music Commerce, DAW Automation, Audio QC & Provenance MCP
 
 [![Orphestra MCP connector](https://glama.ai/mcp/connectors/io.orphestra/music-engine/badges/score.svg)](https://glama.ai/mcp/connectors/io.orphestra/music-engine)
 

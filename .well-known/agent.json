@@ -4,6 +4,7 @@
   "url": "https://orphestra.io",
   "version": "1.8.0",
   "documentationUrl": "https://orphestra.io/developers",
+  "iconUrl": "https://orphestra.io/assets/orphestra-stripe-icon.png",
   "provider": {
     "organization": "Orphestra",
     "url": "https://orphestra.io"
