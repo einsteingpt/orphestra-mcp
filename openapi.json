@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Orphestra Music Quote-to-Cash, Audio Provenance, WAV QC, Split Math, Contracts & MCP API",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "summary": "Invisible audio watermarking (-90.3 dBFS / DSSS mid-band), private listening & escrow rooms, and automated Vector PDF 1.4 studio contracts with RFC 8032 Ed25519 e-signature seals.",
     "description": "Automate per-recipient audio watermarking, upload-queue leak detection, paywalled WAV delivery rooms, and multi-party music industry paperwork (Paid Commercial Invoices & 17 U.S.C. §§ 101/204(a) Master Releases, Beat License Proof-of-Rights PDFs, Studio Deal Memos, P&E Wing / GMS One-Stop WAV Technical Spec Sheets, 100% Songwriter Split Sheets + SoundExchange LODs, and § 512(c)(3) DMCA Packets).",
     "contact": {
@@ -494,6 +494,17 @@
         "summary": "Slack /orphestra slash command endpoint supporting quote, intake, and split subcommands",
         "responses": {
           "200": { "description": "Slack Block Kit response" }
+        }
+      }
+    },
+    "/v1/integrations/discord/interactions": {
+      "post": {
+        "operationId": "handleDiscordOrphestraInteraction",
+        "summary": "Discord HTTP Interactions Endpoint (strict Ed25519 signature verification via ORPHESTRA_DISCORD_PUBLIC_KEY) supporting PING/PONG and /orphestra quote, intake, split, and markers",
+        "responses": {
+          "200": { "description": "Discord interaction response (PONG or embed)" },
+          "401": { "description": "Invalid or missing Ed25519 signature" },
+          "503": { "description": "ORPHESTRA_DISCORD_PUBLIC_KEY not configured" }
         }
       }
     },

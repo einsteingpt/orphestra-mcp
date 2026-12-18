@@ -113,4 +113,9 @@ Individual targets: `--daw cli` | `--daw reaper` | `--daw soundflow` | `--daw ma
 ### D. QuickBooks / HoneyBook / Dubsado / Xero "Invoice Paid -> Unlock Master" Webhook
 - `POST https://orphestra.io/api/orphestra/v1/integrations/accounting/invoice-paid`
 - **Fail-closed auth (required):** `X-Orphestra-Manage-Token`, owning `Authorization: Bearer wks_...`, or `X-Orphestra-Webhook-Secret`.
-- JSON body: `{ "provider": "quickbooks" | "honeybook" | "dubsado" | "xero", "invoice_id": "INV-1042", "deal_id": "deal_...", "intake_id": "intk_...", "room_id": "deliv_...", "amount_paid_usd": 450 }`.
+- **JSON body:** `{ "provider": "quickbooks" | "honeybook" | "dubsado" | "xero", "invoice_id": "INV-1042", "deal_id": "deal_...", "intake_id": "intk_...", "room_id": "deliv_...", "amount_paid_usd": 450 }`.
+- **Ready-to-import workflows:** `https://orphestra.io/integrations/orphestra-n8n-accounting-unlock.json` (n8n) and `https://orphestra.io/integrations/orphestra-make-blueprint.json` (Make.com).
+
+### E. Discord Interactions Bot (`/orphestra quote | intake | split | markers`) & Windows Tray
+- **Discord HTTP Interactions Endpoint:** `POST https://orphestra.io/api/orphestra/v1/integrations/discord/interactions` (strict Ed25519 signature verification via `ORPHESTRA_DISCORD_PUBLIC_KEY`; returns `503` if unconfigured, `401` if invalid). Register slash commands via `https://orphestra.io/integrations/discord/register-commands.mjs`.
+- **Windows Tray & Explorer `Send to`:** `https://orphestra.io/cli/windows/OrphestraDrop.ps1` and `https://orphestra.io/cli/windows/install-windows-sendto.ps1`.

@@ -1,0 +1,44 @@
+{
+  "name": "Orphestra — Accounting Invoice Paid -> Unlock Master WAV",
+  "nodes": [
+    {
+      "id": "trigger-invoice-paid",
+      "name": "Invoice Paid Webhook (QuickBooks / HoneyBook / Dubsado)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 260],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "orphestra-invoice-paid",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "orphestra-unlock",
+      "name": "Unlock Orphestra Escrow & Room",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 260],
+      "parameters": {
+        "method": "POST",
+        "url": "https://orphestra.io/api/orphestra/v1/integrations/accounting/invoice-paid",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.ORPHESTRA_WORKSPACE_KEY }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ provider: $json.provider || 'quickbooks', invoice_id: $json.invoice_id, deal_id: $json.deal_id, intake_id: $json.intake_id, room_id: $json.room_id, amount_paid_usd: $json.amount_paid_usd }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Invoice Paid Webhook (QuickBooks / HoneyBook / Dubsado)": {
+      "main": [[{ "node": "Unlock Orphestra Escrow & Room", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

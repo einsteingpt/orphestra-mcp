@@ -1,0 +1,36 @@
+{
+  "name": "Orphestra — Session Pack & Invoice-Paid Unlock (Make.com Blueprint)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": "Replace with your Make.com Webhook trigger (Calendly / HoneyBook / QuickBooks)"
+      },
+      "metadata": { "designer": { "x": 0, "y": 0 } }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": { "handleErrors": true },
+      "mapper": {
+        "url": "https://orphestra.io/api/orphestra/v1/integrations/accounting/invoice-paid",
+        "method": "post",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" },
+          { "name": "Authorization", "value": "Bearer {{ORPHESTRA_WORKSPACE_KEY}}" }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"provider\":\"{{1.provider}}\",\"invoice_id\":\"{{1.invoice_id}}\",\"deal_id\":\"{{1.deal_id}}\",\"intake_id\":\"{{1.intake_id}}\",\"room_id\":\"{{1.room_id}}\",\"amount_paid_usd\":{{1.amount_paid_usd}}}"
+      },
+      "metadata": { "designer": { "x": 300, "y": 0 } }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": { "roundtrips": 1, "maxErrors": 3, "autoCommit": true, "sequential": false }
+  }
+}
