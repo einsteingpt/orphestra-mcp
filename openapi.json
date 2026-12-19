@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Orphestra Music Quote-to-Cash, Audio Provenance, WAV QC, Split Math, Contracts & MCP API",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "summary": "Invisible audio watermarking (-90.3 dBFS / DSSS mid-band), private listening & escrow rooms, and automated Vector PDF 1.4 studio contracts with RFC 8032 Ed25519 e-signature seals.",
     "description": "Automate per-recipient audio watermarking, upload-queue leak detection, paywalled WAV delivery rooms, and multi-party music industry paperwork (Paid Commercial Invoices & 17 U.S.C. §§ 101/204(a) Master Releases, Beat License Proof-of-Rights PDFs, Studio Deal Memos, P&E Wing / GMS One-Stop WAV Technical Spec Sheets, 100% Songwriter Split Sheets + SoundExchange LODs, and § 512(c)(3) DMCA Packets).",
     "contact": {
@@ -545,6 +545,36 @@
           "200": { "description": "Settlement recorded on deal/intake/room and escrow transparency ledger" },
           "403": { "description": "Unauthorized — requires X-Orphestra-Manage-Token, owning workspace Bearer key, or X-Orphestra-Webhook-Secret" },
           "404": { "description": "Target deal/intake/room not found" }
+        }
+      }
+    },
+    "/v1/rooms/markers/parse-and-export": {
+      "post": {
+        "operationId": "parseRawMixNotesToDawMarkers",
+        "summary": "Parse raw iMessage, WhatsApp, email, or Slack mix feedback into structured JSON markers or downloadable MIDI (.mid), REAPER CSV (.csv), or Pro Tools TXT (.txt)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["text"],
+                "properties": {
+                  "text": { "type": "string" },
+                  "format": { "type": "string", "enum": ["json", "reaper_csv", "protools_txt", "midi"], "default": "json" },
+                  "trackTitle": { "type": "string" },
+                  "defaultAuthor": { "type": "string" },
+                  "bpm": { "type": "number", "default": 120 },
+                  "sampleRate": { "type": "integer", "default": 48000 },
+                  "fps": { "type": "integer", "enum": [24, 25, 30], "default": 30 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Parsed markers JSON or downloadable DAW marker file" },
+          "400": { "description": "No timestamped notes detected or invalid format" }
         }
       }
     },

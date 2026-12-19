@@ -104,6 +104,8 @@ Individual targets: `--daw cli` | `--daw reaper` | `--daw soundflow` | `--daw ma
 - **Human Setup Hub:** `https://orphestra.io/integrations`
 
 ### C. Convert Client Mix Notes to DAW Timeline Markers (`REAPER .csv`, `MIDI .mid`, `Pro Tools .txt`)
+- **Free Browser Converter:** `https://orphestra.io/tools/mix-notes-to-daw-markers` (paste raw iMessage, WhatsApp, email, or Slack feedback).
+- **1-call raw text parse & export:** `POST https://orphestra.io/api/orphestra/v1/rooms/markers/parse-and-export` (`{ "text": "0:42 bring snare up\n@1:18 vocal verb down", "format": "json" | "midi" | "reaper_csv" | "protools_txt", "bpm": 120, "sampleRate": 48000 }`) — or CLI: `pbpaste | node ~/.orphestra/orphestra-drop.mjs markers --format midi --bpm 120 --out markers.mid`.
 - **Stateless export:** `POST https://orphestra.io/api/orphestra/v1/rooms/markers/export`
   - JSON body: `{ "format": "reaper_csv" | "protools_txt" | "midi", "trackTitle": "Mix v4", "bpm": 120, "sampleRate": 48000, "fps": 30, "markers": [{ "timestampSec": 62.5, "comment": "Snare up 1 dB", "author": "Client" }] }`
   - Returns downloadable `.csv`, `.txt`, or binary SMF Format 0 `.mid` (`0xFF 0x06` marker meta events — works in Logic Pro, Pro Tools, Ableton Live, Cubase, Studio One, and FL Studio).

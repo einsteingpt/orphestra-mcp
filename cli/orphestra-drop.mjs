@@ -103,8 +103,14 @@ function parseArgs(argv) {
     apiBase: (process.env.ORPHESTRA_API_BASE || 'https://orphestra.io/api/orphestra').replace(/\/+$/, ''),
     docType: 'master_spec',
     dawPreset: '',
+    markerFormat: 'midi',
+    bpm: 120,
+    sampleRate: 48000,
+    rawText: '',
     envelope: false,
     outPath: '',
+    manifestOut: '',
+    once: false,
     isrc: '',
     copyNote: false,
     clipboard: true,
@@ -113,7 +119,7 @@ function parseArgs(argv) {
   };
 
   if (args.length === 0) return opts;
-  if (['watch', 'send', 'paperwork', 'quote', 'qc', 'presets', 'install-macos-action', 'help', '--help', '-h'].includes(args[0])) {
+  if (['watch', 'watch-session', 'send', 'paperwork', 'quote', 'qc', 'markers', 'presets', 'install-macos-action', 'help', '--help', '-h'].includes(args[0])) {
     opts.command = args[0].startsWith('-') ? 'help' : args[0];
     if (opts.command !== 'help' && args[1] && !args[1].startsWith('--')) {
       opts.target = args[1];
@@ -134,6 +140,10 @@ function parseArgs(argv) {
     else if (a === '--key' && next) { opts.apiKey = next; i++; }
     else if (a === '--api-base' && next) { opts.apiBase = next.replace(/\/+$/, ''); i++; }
     else if (a === '--doc' && next) { opts.docType = next; i++; }
+    else if (a === '--format' && next) { opts.markerFormat = String(next).toLowerCase(); i++; }
+    else if (a === '--bpm' && next) { opts.bpm = Math.max(20, Math.min(300, Number(next) || 120)); i++; }
+    else if (a === '--sample-rate' && next) { opts.sampleRate = Math.max(8000, Math.min(384000, Number(next) || 48000)); i++; }
+    else if (a === '--text' && next) { opts.rawText = next; i++; }
     else if (a === '--daw' && next) {
       const p = DAW_BOUNCE_PRESETS[String(next).toLowerCase()];
       if (p) {
@@ -147,6 +157,8 @@ function parseArgs(argv) {
     }
     else if (a === '--paperwork' && next) { opts.docType = next; opts.autoPaperwork = true; i++; }
     else if (a === '--out' && next) { opts.outPath = next; i++; }
+    else if (a === '--manifest-out' && next) { opts.manifestOut = next; i++; }
+    else if (a === '--once') { opts.once = true; }
     else if (a === '--isrc' && next) { opts.isrc = next; i++; }
     else if (a === '--envelope') { opts.envelope = true; }
     else if (a === '--pass-fee') { opts.passFee = true; }
@@ -606,14 +618,89 @@ export function installMacosFinderQuickAction(scriptPath, opts) {
   return { installedWorkflow: path.dirname(wfDir) };
 }
 
+function parseRiffWavHeaderQuick(buf) {
+  if (!buf || buf.length < 44) return null;
+  if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WAVE') return null;
+  let off = 12;
+  while (off + 8 <= buf.length) {
+    const cid = buf.toString('ascii', off, off + 4);
+    const sz = buf.readUInt32LE(off + 4);
+    if (cid === 'fmt ' && sz >= 16 && off + 24 <= buf.length) {
+      return {
+        audioFormat: buf.readUInt16LE(off + 8),
+        channels: buf.readUInt16LE(off + 10),
+        sampleRateHz: buf.readUInt32LE(off + 12),
+        bitsPerSample: buf.readUInt16LE(off + 22),
+      };
+    }
+    off += 8 + sz + (sz % 2);
+  }
+  return null;
+}
+
+export async function scanSessionAudioFiles(sessionDir, opts = {}) {
+  const absRoot = path.resolve(sessionDir);
+  const stRoot = await fs.promises.stat(absRoot);
+  if (!stRoot.isDirectory()) throw new Error(`Session directory not found: ${absRoot}`);
+  const stems = [];
+
+  async function walk(curDir) {
+    const entries = await fs.promises.readdir(curDir, { withFileTypes: true });
+    for (const ent of entries) {
+      if (ent.name.startsWith('.')) continue;
+      const full = path.join(curDir, ent.name);
+      if (ent.isDirectory()) {
+        await walk(full);
+      } else if (ent.isFile() && isSupportedBounceFile(full)) {
+        const st = await fs.promises.stat(full);
+        const buf = await fs.promises.readFile(full);
+        const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+        const wavMeta = path.extname(full).toLowerCase() === '.wav' ? parseRiffWavHeaderQuick(buf) : null;
+        stems.push({
+          relativePath: path.relative(absRoot, full).split(path.sep).join('/'),
+          bytes: st.size,
+          mtimeUtc: st.mtime.toISOString(),
+          sha256,
+          ...(wavMeta ? { format: wavMeta } : {}),
+        });
+      }
+    }
+  }
+
+  await walk(absRoot);
+  stems.sort((a, b) => a.relativePath.localeCompare(b.relativePath));
+  const sessionRootSha256 = crypto
+    .createHash('sha256')
+    .update(stems.map((s) => `${s.relativePath}:${s.bytes}:${s.sha256}`).join('\n'))
+    .digest('hex');
+  const manifest = {
+    schema: 'orphestra-session-manifest/1.0',
+    sessionDir: path.basename(absRoot),
+    studio: opts.studio || 'Studio Session',
+    isrc: opts.isrc || '',
+    generatedAtUtc: new Date().toISOString(),
+    stemsCount: stems.length,
+    sessionRootSha256,
+    localOnlyZeroUpload: true,
+    stems,
+  };
+  const outFile = opts.manifestOut
+    ? path.resolve(opts.manifestOut)
+    : path.join(absRoot, '.orphestra-session-manifest.json');
+  await fs.promises.writeFile(outFile, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  return { manifest, outFile };
+}
+
 function printHelp() {
   console.log(`
 Orphestra Drop™ — Zero-Click DAW Bounce Watcher, Quotes, WAV QC & Paywall CLI
 Usage:
   node orphestra-drop.mjs watch                <BouncesFolder> [--daw logic-pro|pro-tools|ableton|fl-studio|reaper] [options]
+  node orphestra-drop.mjs watch-session        <AudioFilesDir> [--manifest-out <path>] [--once] [--json]
   node orphestra-drop.mjs send                 <AudioFile.wav> [--daw logic-pro|pro-tools|ableton|fl-studio|reaper] [options]
   node orphestra-drop.mjs quote                <AudioFileOrTitle> [--price 500] [--client "Artist"]
   node orphestra-drop.mjs qc                   <AudioFile.wav>
+  node orphestra-drop.mjs markers              [NotesFile.txt] [--format midi|reaper_csv|protools_txt|json] [--bpm 120] [--out markers.mid]
   node orphestra-drop.mjs paperwork            <AudioFile.wav> [--doc master_spec|deal_memo|invoice_release|beat_license|split_lod] [--envelope]
   node orphestra-drop.mjs presets              [--json]
   node orphestra-drop.mjs install-macos-action [--studio "My Studio"] [--price 350]
@@ -646,9 +733,51 @@ async function runCli() {
     }
     return;
   }
-  if (opts.command === 'help' || (!opts.target && opts.command !== 'install-macos-action')) {
+  if (opts.command === 'help' || (!opts.target && !['install-macos-action', 'markers'].includes(opts.command))) {
     printHelp();
     process.exit(opts.command === 'help' ? 0 : 1);
+  }
+
+  if (opts.command === 'markers') {
+    let notesText = opts.rawText || '';
+    if (!notesText && opts.target && fs.existsSync(opts.target)) {
+      notesText = fs.readFileSync(opts.target, 'utf8');
+    } else if (!notesText && !process.stdin.isTTY) {
+      notesText = fs.readFileSync(0, 'utf8');
+    }
+    if (!notesText.trim()) {
+      console.error('Provide notes via file path, --text "...", or stdin (e.g. pbpaste | node orphestra-drop.mjs markers --format midi).');
+      process.exit(1);
+    }
+    const resp = await fetch(`${opts.apiBase}/v1/rooms/markers/parse-and-export`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text: notesText,
+        format: opts.markerFormat,
+        trackTitle: opts.target ? path.basename(opts.target, path.extname(opts.target)) : 'Mix Notes',
+        defaultAuthor: opts.client !== 'Client Approval' ? opts.client : 'Client',
+        bpm: opts.bpm,
+        sampleRate: opts.sampleRate,
+      }),
+    });
+    if (!resp.ok) {
+      const errTxt = await resp.text();
+      throw new Error(`Marker export failed (${resp.status}): ${errTxt}`);
+    }
+    const ext = opts.markerFormat === 'midi' ? 'mid' : (opts.markerFormat === 'protools_txt' ? 'txt' : (opts.markerFormat === 'json' ? 'json' : 'csv'));
+    const outFile = opts.outPath || (opts.markerFormat === 'json' ? '' : path.resolve(`orphestra-markers.${ext}`));
+    if (opts.markerFormat === 'json' && !outFile) {
+      console.log(await resp.text());
+    } else {
+      const buf = Buffer.from(await resp.arrayBuffer());
+      fs.writeFileSync(outFile, buf);
+      const count = resp.headers.get('x-orphestra-marker-count') || '?';
+      console.log(opts.json
+        ? JSON.stringify({ ok: true, format: opts.markerFormat, markerCount: Number(count) || 0, outFile })
+        : `\n✓ Exported ${count} DAW marker(s) (${opts.markerFormat}) -> ${outFile}\n`);
+    }
+    return;
   }
 
   if (opts.command === 'install-macos-action') {
@@ -694,6 +823,36 @@ async function runCli() {
     } else {
       console.log(`\n✓ Paywalled room live (${res.gsw2Token}) -> ${res.shareUrl}`);
       if (opts.clipboard) console.log(`  Copied to clipboard! Client message:\n  ${res.clientNote}\n`);
+    }
+    return;
+  }
+
+  if (opts.command === 'watch-session') {
+    const sessDir = path.resolve(opts.target);
+    const runScan = async () => {
+      const res = await scanSessionAudioFiles(sessDir, opts);
+      if (opts.json) {
+        console.log(JSON.stringify(res, null, 2));
+      } else {
+        console.log(`\n✓ Anchored ${res.manifest.stemsCount} local raw stems (0 uploaded) -> ${res.outFile}`);
+        console.log(`  Session Root SHA-256: ${res.manifest.sessionRootSha256}\n`);
+      }
+      return res;
+    };
+    await runScan();
+    if (opts.once) return;
+    let debounceTimer = null;
+    console.log(`Watching raw DAW Audio Files recursively: ${sessDir}`);
+    try {
+      fs.watch(sessDir, { recursive: true }, (_ev, fname) => {
+        if (!fname || !isSupportedBounceFile(String(fname))) return;
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          runScan().catch((e) => console.error(`Session scan error: ${e.message}`));
+        }, 1200);
+      });
+    } catch {
+      console.log('Recursive fs.watch unavailable on this OS; re-run with --once after recording.');
     }
     return;
   }
