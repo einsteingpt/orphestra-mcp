@@ -36,6 +36,9 @@
 - [For Record Labels, Managers & Sync Agencies](https://orphestra.io/for-labels-and-managers)
 - [For Music Distributors (500-Track Pre-DSP QC Pilot)](https://orphestra.io/for-distributors)
 - [Mix Notes to DAW Timeline Markers Converter (Pro Tools, Logic, Ableton, REAPER)](https://orphestra.io/tools/mix-notes-to-daw-markers): Paste raw iMessage/WhatsApp/email client feedback and download `.mid`, REAPER `.csv`, or Pro Tools `.txt` markers in 1 click (`POST /api/orphestra/v1/rooms/markers/parse-and-export` or `pbpaste | node orphestra-drop.mjs markers --format midi`).
+- [Gmail / Chrome Mix-Notes Extension (.zip)](https://orphestra.io/integrations/orphestra-gmail-extension.zip): Manifest V3 Chrome extension adding 1-click *Email → DAW Markers (`.mid` / `.csv` / `.txt`)* directly inside Gmail threads.
+- [YouTube, BeatStars & SoundBetter Release Link Kit](https://orphestra.io/tools/release-link-kit): 1-click copy blocks for YouTube descriptions, BeatStars lease terms, portfolio A/B iframe embeds, and cleared-rights DM replies.
+- [Pre-Upload Distributor Release Check (DistroKid, TuneCore, UnitedMasters)](https://orphestra.io/tools/pre-upload-release-check): Validate WAV bit depth, `-1.0 dBFS` ADM headroom, ISRC/UPC, and `10,000-bps` splits + download release PDFs before uploading.
 - [True-Lossless WAV, Fake MP3 Upscale & Apple Digital Masters Headroom Checker](https://orphestra.io/tools/lossless-wav-checker)
 - [100.00% Music Split Sheet & SoundExchange Producer Points Calculator (.PDF)](https://orphestra.io/tools/music-split-sheet-and-soundexchange-calculator)
 - [Studio Fee & Gross-Up Calculator](https://orphestra.io/tools/stripe-fee-calculator-for-studios)

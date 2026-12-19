@@ -105,6 +105,8 @@ Individual targets: `--daw cli` | `--daw reaper` | `--daw soundflow` | `--daw ma
 
 ### C. Convert Client Mix Notes to DAW Timeline Markers (`REAPER .csv`, `MIDI .mid`, `Pro Tools .txt`)
 - **Free Browser Converter:** `https://orphestra.io/tools/mix-notes-to-daw-markers` (paste raw iMessage, WhatsApp, email, or Slack feedback).
+- **Gmail Chrome Extension (MV3):** `https://orphestra.io/integrations/orphestra-gmail-extension.zip` (adds 1-click *Email → DAW Markers* directly inside Gmail threads).
+- **Release & Pre-Upload Tools:** `https://orphestra.io/tools/release-link-kit` (YouTube / BeatStars / SoundBetter copy kit) and `https://orphestra.io/tools/pre-upload-release-check` (DistroKid / TuneCore / UnitedMasters WAV + ISRC/UPC + split check + PDFs).
 - **1-call raw text parse & export:** `POST https://orphestra.io/api/orphestra/v1/rooms/markers/parse-and-export` (`{ "text": "0:42 bring snare up\n@1:18 vocal verb down", "format": "json" | "midi" | "reaper_csv" | "protools_txt", "bpm": 120, "sampleRate": 48000 }`) — or CLI: `pbpaste | node ~/.orphestra/orphestra-drop.mjs markers --format midi --bpm 120 --out markers.mid`.
 - **Stateless export:** `POST https://orphestra.io/api/orphestra/v1/rooms/markers/export`
   - JSON body: `{ "format": "reaper_csv" | "protools_txt" | "midi", "trackTitle": "Mix v4", "bpm": 120, "sampleRate": 48000, "fps": 30, "markers": [{ "timestampSec": 62.5, "comment": "Snare up 1 dB", "author": "Client" }] }`
