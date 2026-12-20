@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.orphestra/music-engine",
+  "title": "Orphestra — Lock Unpaid Mixes, Split Sheets, Beat Licenses & Leak Tracing",
+  "description": "Free-to-start music business MCP server (18 tools): lock 24-bit WAV masters until your client pays, generate e-signed split sheets & beat licenses, pitch unreleased tracks with silent watermarks & listener focus tracking, trace leaked clips, and check Spotify/Apple Music release readiness before uploading. No signup required for demos, QC, splits, or PDF drafts.",
+  "version": "1.8.1",
+  "websiteUrl": "https://orphestra.io/developers",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://orphestra.io/api/orphestra/mcp"
+    }
+  ],
+  "install": {
+    "claude_code": "claude mcp add --transport http orphestra https://orphestra.io/api/orphestra/mcp",
+    "npx_stdio": "npx -y orphestra-mcp",
+    "mcp_json": {
+      "mcpServers": {
+        "orphestra": {
+          "url": "https://orphestra.io/api/orphestra/mcp"
+        }
+      }
+    },
+    "local_stdio_script": "https://orphestra.io/mcp/orphestra-mcp.mjs",
+    "agent_skill": "https://orphestra.io/SKILL.md"
+  },
+  "ui": {
+    "mcpAppsResource": "ui://orphestra/commerce-studio.html",
+    "mimeType": "text/html;profile=mcp-app"
+  },
+  "authentication": {
+    "type": "oauth2",
+    "pkce": "S256",
+    "dynamicClientRegistration": true,
+    "protectedResourceMetadata": "https://orphestra.io/.well-known/oauth-protected-resource",
+    "authorizationServerMetadata": "https://orphestra.io/.well-known/oauth-authorization-server",
+    "scopes": [
+      "orphestra:read",
+      "orphestra:rooms",
+      "orphestra:contracts",
+      "orphestra:payments"
+    ]
+  },
+  "documentation": {
+    "openapi": "https://orphestra.io/openapi.json",
+    "llms_txt": "https://orphestra.io/llms.txt",
+    "llms_full_txt": "https://orphestra.io/llms-full.txt"
+  }
+}

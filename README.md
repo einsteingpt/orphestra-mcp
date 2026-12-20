@@ -1,13 +1,27 @@
-# <img src="./assets/orphestra-icon.png" alt="Orphestra vinyl record logo" width="38" align="absmiddle"> Orphestra — Music Commerce, DAW Automation, Audio QC & Provenance MCP
+# <img src="https://orphestra.io/assets/orphestra-stripe-icon.png" alt="Orphestra vinyl record logo" width="38" align="absmiddle"> Orphestra — Lock Unpaid Mixes, Split Sheets, Beat Licenses & Leak Tracing (MCP)
 
 [![Orphestra MCP connector](https://glama.ai/mcp/connectors/io.orphestra/music-engine/badges/score.svg)](https://glama.ai/mcp/connectors/io.orphestra/music-engine)
 
-Remote Streamable-HTTP **Model Context Protocol (MCP)** server (`18` tools + SEP-1865 interactive UI), **1-command DAW integrations** (REAPER ReaScript/ReaPack, Pro Tools SoundFlow, macOS Finder Quick Action, binary SMF MIDI / REAPER CSV / Pro Tools TXT timeline marker exports), zero-dependency CLI & SDK, and OpenAPI 3.1 specs for [`orphestra.io`](https://orphestra.io).
+Connect Claude, ChatGPT, Cursor, or Antigravity to handle the business side of releasing music — **without vocal tags, chasing unpaid balances, or broken split sheets**. Free to start (no signup required for demos, WAV checks, split math, or PDF drafts).
 
-Browse Orphestra's tools, inspect its quality score, or test it live in [Glama MCP Inspector](https://glama.ai/mcp/connectors/io.orphestra/music-engine) (also published on the Official MCP Registry as `io.orphestra/music-engine`).
+---
 
-## 1. Connect AI Assistants via Remote MCP (Zero Install)
+## Try Asking Claude or ChatGPT Right After Connecting
 
+1. **Get paid before sending final WAVs:**
+   > *"My client owes me $350 for this mix — let them listen to a clean preview, lock the 24-bit WAV until they pay, and tell me if Studio Pro ($19/mo) saves me money vs. the 3% fee."*
+2. **Fix split rounding & create signable paperwork:**
+   > *"Three of us wrote a song (33.33% each). Fix the rounding to 100.00%, include 4 producer points for SoundExchange, and draft a signable split sheet."*
+3. **Pitch unreleased music safely:**
+   > *"Set up private, untagged pitch links for 5 A&R contacts so I can see who replayed which hook — and trace the exact copy if it leaks."*
+4. **Check a release before uploading:**
+   > *"Check if my 24-bit WAV, ISRC, and splits are ready for Spotify, Apple Music, and DistroKid."*
+
+---
+
+## 1. Connect in 10 Seconds (Zero Install)
+
+- **Claude.ai (Remote Connector):** Settings → Connectors → Add `https://orphestra.io/api/orphestra/mcp`
 - **Claude Code:**
   ```bash
   claude mcp add --transport http orphestra https://orphestra.io/api/orphestra/mcp
@@ -23,7 +37,10 @@ Browse Orphestra's tools, inspect its quality score, or test it live in [Glama M
   }
   ```
 - **ChatGPT / OpenAI Remote MCP:** `https://orphestra.io/api/orphestra/mcp?policy=openai`
-- **Local Stdio Bridge (local `.wav` & `.pdf` access):** `npx -y orphestra-mcp`
+- **Glama Inspector:** Verified on [Glama (`io.orphestra/music-engine`)](https://glama.ai/mcp/connectors/io.orphestra/music-engine) & `mcptry` (`88/100`).
+- **Live browser try-it (zero install):** https://orphestra.io/integrations
+
+---
 
 ## 2. One-Line Sound-Engineer & DAW Installer
 
@@ -47,17 +64,17 @@ curl -fsSL https://orphestra.io/cli/install.sh | bash -s -- --daw all --studio "
 | **OpenAPI 3.1 Spec** | [`openapi.json`](./openapi.json) |
 | **Zero-Dep ESM SDK + Types** | [`sdk/orphestra.mjs`](./sdk/orphestra.mjs) / [`sdk/orphestra.d.ts`](./sdk/orphestra.d.ts) |
 
-## 3. Capabilities (18 MCP Tools)
-- Configurable Music CPQ quotes & payment-gated 24-bit WAV escrow deliveries
-- Stage-0 stem intake QC & deposits
-- Silent `-90.3 dBFS` per-recipient audio watermarking & leak attribution (50-recipient pitch rosters)
-- Batch pre-DSP release QC (Apple Digital Masters `24-bit / -1.0 dBFS`, fake-MP3 upscale checks, ISRC validation)
-- `100.00%` (`10,000 bps`) songwriter publishing split & SoundExchange Featured Artist LOD math
-- 6 Vector PDF 1.4 music contracts & multi-party RFC 8032 `Ed25519` e-signature envelopes
+## 3. What's Inside (18 Tools)
+- Payment-gated 24-bit WAV mix/master deliveries & configurable studio quotes
+- Pre-session stem intake QC & upfront deposits
+- Silent `-90.3 dBFS` per-recipient audio watermarks, listener `%` focus radar & leak attribution (up to 50 contacts)
+- Pre-DSP release QC (BS.1770-4 LUFS, 4× true-peak `dBTP`, ADM BWF headroom, fake-MP3 upscale checks, ISRC validation)
+- `100.00%` (`10,000 bps`) songwriter splits & SoundExchange producer-point LOD math
+- 6 vector PDF 1.4 contracts & multi-party `Ed25519` e-signature envelopes
 
 ## Links
-- Web Hub: https://orphestra.io/integrations
+- Integrations & Live Try-It: https://orphestra.io/integrations
 - Developer Playground: https://orphestra.io/developers
-- Privacy Policy: https://orphestra.io/privacy
-- Terms: https://orphestra.io/terms
+- Security & Trust: https://orphestra.io/security
+- Privacy: https://orphestra.io/privacy · Terms: https://orphestra.io/terms
 - Support: jesse@orphestra.io
