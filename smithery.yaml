@@ -1,0 +1,15 @@
+# Smithery.ai MCP Registry Configuration (public mirror runs published npm package)
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      orphestraApiKey:
+        type: string
+        description: Optional free developer sandbox key for audio watermarking endpoints (not required for WAV QC, royalty split validation, vector PDF rendering, or Ed25519 e-sign envelopes).
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'orphestra-mcp'],
+      env: config && config.orphestraApiKey ? { ORPHESTRA_API_KEY: config.orphestraApiKey } : {}
+    })
