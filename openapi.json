@@ -4,7 +4,7 @@
     "title": "Orphestra Music Quote-to-Cash, Audio Provenance, WAV QC, Split Math, Contracts & MCP API",
     "version": "1.10.0",
     "summary": "Invisible audio watermarking (-90.3 dBFS / DSSS mid-band), private listening & escrow rooms, and automated Vector PDF 1.4 studio contracts with RFC 8032 Ed25519 e-signature seals.",
-    "description": "Automate per-recipient audio watermarking, upload-queue leak detection, paywalled WAV delivery rooms, and multi-party music industry paperwork (Paid Commercial Invoices & 17 U.S.C. §§ 101/204(a) Master Releases, Beat License Proof-of-Rights PDFs, Studio Deal Memos, P&E Wing / GMS One-Stop WAV Technical Spec Sheets, 100% Songwriter Split Sheets + SoundExchange LODs, and § 512(c)(3) DMCA Packets).",
+    "description": "Automate per-recipient audio watermarking, upload-queue leak detection, paywalled WAV delivery rooms, and multi-party music industry paperwork (Paid Commercial Invoices & 17 U.S.C. \u00a7\u00a7 101/204(a) Master Releases, Beat License Proof-of-Rights PDFs, Studio Deal Memos, P&E Wing / GMS One-Stop WAV Technical Spec Sheets, 100% Songwriter Split Sheets + SoundExchange LODs, and \u00a7 512(c)(3) DMCA Packets).",
     "contact": {
       "name": "Orphestra Engineering",
       "url": "https://orphestra.io/developers",
@@ -17,14 +17,63 @@
       "description": "Orphestra Production API"
     }
   ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "API key (`orph_...`), workspace passkey (`wks_...`), or OAuth token (`orph_at_...`)."
+      },
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Sandbox or production API key (accepted interchangeably with Authorization: Bearer)."
+      },
+      "manageToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Orphestra-Manage-Token",
+        "description": "Creator capability token returned when creating a deal, envelope, delivery room, or sync pack."
+      },
+      "partnerToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Orphestra-Partner-Token",
+        "description": "Partner authentication token required when tagging partner subaccount writes or reading partner ledgers."
+      },
+      "webhookSecret": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Orphestra-Webhook-Secret",
+        "description": "Shared secret for server-to-server cloud ingest webhooks."
+      }
+    }
+  },
   "paths": {
     "/mcp": {
       "get": {
         "operationId": "getMcpServerMetadata",
         "summary": "Discover Orphestra Remote Streamable-HTTP MCP Server, 18 Music Commerce & Execution Tools, and SEP-1865 MCP App UI",
         "responses": {
-          "200": { "description": "MCP server discovery metadata, tool catalog, and 1-line install commands" }
-        }
+          "200": {
+            "description": "MCP server discovery metadata, tool catalog, and 1-line install commands"
+          }
+        },
+        "parameters": [
+          {
+            "name": "policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "openai"
+              ]
+            },
+            "description": "Optional no-upsell compliance mode for OpenAI/ChatGPT Apps (16 tools)."
+          }
+        ]
       },
       "post": {
         "operationId": "invokeMcpJsonRpc",
@@ -35,19 +84,76 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["jsonrpc", "method"],
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
                 "properties": {
-                  "jsonrpc": { "type": "string", "const": "2.0" },
-                  "id": { "type": ["string", "integer"] },
-                  "method": { "type": "string" },
-                  "params": { "type": "object" }
+                  "jsonrpc": {
+                    "type": "string",
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "integer"
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "JSON-RPC 2.0 MCP response" }
+          "200": {
+            "description": "JSON-RPC 2.0 MCP response"
+          }
+        },
+        "parameters": [
+          {
+            "name": "policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "openai"
+              ]
+            }
+          },
+          {
+            "name": "Mcp-Session-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "closeMcpSession",
+        "summary": "Terminate an active Streamable-HTTP MCP session",
+        "parameters": [
+          {
+            "name": "Mcp-Session-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session closed"
+          }
         }
       }
     },
@@ -56,7 +162,9 @@
         "operationId": "listPaperworkTemplates",
         "summary": "List all 6 music legal & technical PDF templates, required fields, statutory citations, and example payloads",
         "responses": {
-          "200": { "description": "Catalog of all 6 studio & client document schemas" }
+          "200": {
+            "description": "Catalog of all 6 studio & client document schemas"
+          }
         }
       }
     },
@@ -70,24 +178,49 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["writers"],
+                "required": [
+                  "writers"
+                ],
                 "properties": {
-                  "trackTitle": { "type": "string" },
-                  "artistName": { "type": "string" },
-                  "isrc": { "type": "string" },
-                  "masterPointsPct": { "type": "number" },
-                  "containsUnclearedSamples": { "type": "boolean" },
+                  "trackTitle": {
+                    "type": "string"
+                  },
+                  "artistName": {
+                    "type": "string"
+                  },
+                  "isrc": {
+                    "type": "string"
+                  },
+                  "masterPointsPct": {
+                    "type": "number"
+                  },
+                  "containsUnclearedSamples": {
+                    "type": "boolean"
+                  },
                   "writers": {
                     "type": "array",
                     "items": {
                       "type": "object",
-                      "required": ["name", "splitPct"],
+                      "required": [
+                        "name",
+                        "splitPct"
+                      ],
                       "properties": {
-                        "name": { "type": "string" },
-                        "splitPct": { "type": "number" },
-                        "role": { "type": "string" },
-                        "pro": { "type": "string" },
-                        "publisher": { "type": "string" }
+                        "name": {
+                          "type": "string"
+                        },
+                        "splitPct": {
+                          "type": "number"
+                        },
+                        "role": {
+                          "type": "string"
+                        },
+                        "pro": {
+                          "type": "string"
+                        },
+                        "publisher": {
+                          "type": "string"
+                        }
                       }
                     }
                   }
@@ -97,7 +230,9 @@
           }
         },
         "responses": {
-          "200": { "description": "Basis-point validation verdict, auto-balanced 100.00% schedule, SoundExchange LOD conversion, and ready envelope payload" }
+          "200": {
+            "description": "Basis-point validation verdict, auto-balanced 100.00% schedule, SoundExchange LOD conversion, and ready envelope payload"
+          }
         }
       }
     },
@@ -108,21 +243,34 @@
         "requestBody": {
           "required": true,
           "content": {
-            "audio/wav": { "schema": { "type": "string", "format": "binary" } },
+            "audio/wav": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["wavBase64"],
+                "required": [
+                  "wavBase64"
+                ],
                 "properties": {
-                  "wavBase64": { "type": "string" },
-                  "filename": { "type": "string" }
+                  "wavBase64": {
+                    "type": "string"
+                  },
+                  "filename": {
+                    "type": "string"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Measured RIFF/WAVE technical specs, SHA-256, and DSP/Apple Digital Masters QC report" }
+          "200": {
+            "description": "Measured RIFF/WAVE technical specs, SHA-256, and DSP/Apple Digital Masters QC report"
+          }
         }
       }
     },
@@ -136,22 +284,50 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["trackTitle", "artistName"],
+                "required": [
+                  "trackTitle",
+                  "artistName"
+                ],
                 "properties": {
-                  "bundlePreset": { "type": "string", "enum": ["studio_mix", "beat_lease", "co_write", "full_release"] },
-                  "docTypes": { "type": "array", "items": { "type": "string" } },
-                  "trackTitle": { "type": "string" },
-                  "artistName": { "type": "string" },
-                  "clientName": { "type": "string" },
-                  "priceUsd": { "type": "number" },
-                  "includePdfBase64": { "type": "boolean" }
+                  "bundlePreset": {
+                    "type": "string",
+                    "enum": [
+                      "studio_mix",
+                      "beat_lease",
+                      "co_write",
+                      "full_release"
+                    ]
+                  },
+                  "docTypes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "trackTitle": {
+                    "type": "string"
+                  },
+                  "artistName": {
+                    "type": "string"
+                  },
+                  "clientName": {
+                    "type": "string"
+                  },
+                  "priceUsd": {
+                    "type": "number"
+                  },
+                  "includePdfBase64": {
+                    "type": "boolean"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Generated PDF documents with canonical termsSha256 commitments" }
+          "200": {
+            "description": "Generated PDF documents with canonical termsSha256 commitments"
+          }
         }
       }
     },
@@ -165,17 +341,26 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["email"],
+                "required": [
+                  "email"
+                ],
                 "properties": {
-                  "email": { "type": "string", "format": "email" },
-                  "workspaceName": { "type": "string" }
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "workspaceName": {
+                    "type": "string"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Issued API key secret (shown once)" }
+          "200": {
+            "description": "Issued API key secret (shown once)"
+          }
         }
       }
     },
@@ -189,22 +374,47 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": ["audio", "recipientTag"],
+                "required": [
+                  "audio",
+                  "recipientTag"
+                ],
                 "properties": {
-                  "audio": { "type": "string", "format": "binary" },
-                  "artistName": { "type": "string" },
-                  "trackTitle": { "type": "string" },
-                  "recipientTag": { "type": "string" },
-                  "isrc": { "type": "string" },
-                  "streetDate": { "type": "string", "format": "date" },
-                  "returnAudio": { "type": "string", "enum": ["true", "false"] }
+                  "audio": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "artistName": {
+                    "type": "string"
+                  },
+                  "trackTitle": {
+                    "type": "string"
+                  },
+                  "recipientTag": {
+                    "type": "string"
+                  },
+                  "isrc": {
+                    "type": "string"
+                  },
+                  "streetDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "returnAudio": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ]
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Watermark token, SHA-256 commitment, and optional watermarked WAV stream" }
+          "200": {
+            "description": "Watermark token, SHA-256 commitment, and optional watermarked WAV stream"
+          }
         }
       }
     },
@@ -218,16 +428,23 @@
             "multipart/form-data": {
               "schema": {
                 "type": "object",
-                "required": ["audio"],
+                "required": [
+                  "audio"
+                ],
                 "properties": {
-                  "audio": { "type": "string", "format": "binary" }
+                  "audio": {
+                    "type": "string",
+                    "format": "binary"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Matched recipientTag, confidence, Z-score, and distributor QC verdict" }
+          "200": {
+            "description": "Matched recipientTag, confidence, Z-score, and distributor QC verdict"
+          }
         }
       }
     },
@@ -241,22 +458,43 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["artistName", "trackTitle", "recipientTag"],
+                "required": [
+                  "artistName",
+                  "trackTitle",
+                  "recipientTag"
+                ],
                 "properties": {
-                  "artistName": { "type": "string" },
-                  "trackTitle": { "type": "string" },
-                  "recipientTag": { "type": "string" },
-                  "priceCents": { "type": "integer", "minimum": 0 },
-                  "passFeeToClient": { "type": "boolean" },
-                  "preserveBitIdenticalMaster": { "type": "boolean" },
-                  "s3UploadKey": { "type": "string" }
+                  "artistName": {
+                    "type": "string"
+                  },
+                  "trackTitle": {
+                    "type": "string"
+                  },
+                  "recipientTag": {
+                    "type": "string"
+                  },
+                  "priceCents": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "passFeeToClient": {
+                    "type": "boolean"
+                  },
+                  "preserveBitIdenticalMaster": {
+                    "type": "boolean"
+                  },
+                  "s3UploadKey": {
+                    "type": "string"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Shareable listening/escrow room URL and sender manageToken" }
+          "200": {
+            "description": "Shareable listening/escrow room URL and sender manageToken"
+          }
         }
       }
     },
@@ -270,14 +508,34 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["docType", "payload"],
+                "required": [
+                  "docType",
+                  "payload"
+                ],
                 "properties": {
                   "docType": {
                     "type": "string",
-                    "enum": ["invoice_release", "beat_license", "deal_memo", "master_spec", "split_lod", "custody_dmca"]
+                    "enum": [
+                      "invoice_release",
+                      "beat_license",
+                      "deal_memo",
+                      "master_spec",
+                      "split_lod",
+                      "custody_dmca"
+                    ]
                   },
-                  "draftMode": { "type": "boolean", "default": false },
-                  "format": { "type": "string", "enum": ["pdf", "json"], "default": "pdf" },
+                  "draftMode": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "pdf",
+                      "json"
+                    ],
+                    "default": "pdf"
+                  },
                   "payload": {
                     "type": "object",
                     "description": "Normalized studio, client, WAV technical specs, price, splits/IPIs, and SHA-256 fields"
@@ -304,24 +562,58 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["docType", "payload"],
+                "required": [
+                  "docType",
+                  "payload"
+                ],
                 "properties": {
                   "docType": {
                     "type": "string",
-                    "enum": ["invoice_release", "beat_license", "deal_memo", "master_spec", "split_lod", "custody_dmca"]
+                    "enum": [
+                      "invoice_release",
+                      "beat_license",
+                      "deal_memo",
+                      "master_spec",
+                      "split_lod",
+                      "custody_dmca"
+                    ]
                   },
-                  "roomDeliveryId": { "type": "string" },
-                  "notifyByEmail": { "type": "boolean", "default": false },
-                  "payload": { "type": "object" },
+                  "roomDeliveryId": {
+                    "type": "string"
+                  },
+                  "notifyByEmail": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "payload": {
+                    "type": "object"
+                  },
                   "firstSignature": {
                     "type": "object",
                     "properties": {
-                      "slotId": { "type": "string", "default": "signer_1" },
-                      "legalName": { "type": "string" },
-                      "email": { "type": "string" },
-                      "signatureMode": { "type": "string", "enum": ["drawn", "typed"] },
-                      "strokes": { "type": "array" },
-                      "consentAccepted": { "type": "boolean" }
+                      "slotId": {
+                        "type": "string",
+                        "default": "signer_1"
+                      },
+                      "legalName": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "signatureMode": {
+                        "type": "string",
+                        "enum": [
+                          "drawn",
+                          "typed"
+                        ]
+                      },
+                      "strokes": {
+                        "type": "array"
+                      },
+                      "consentAccepted": {
+                        "type": "boolean"
+                      }
                     }
                   }
                 }
@@ -330,7 +622,9 @@
           }
         },
         "responses": {
-          "201": { "description": "Created envelopeId, termsSha256, per-party signerLinks, manageToken, and live pdfUrl" }
+          "201": {
+            "description": "Created envelopeId, termsSha256, per-party signerLinks, manageToken, and live pdfUrl"
+          }
         }
       }
     },
@@ -339,20 +633,43 @@
         "operationId": "getAgreementEnvelope",
         "summary": "Inspect envelope signing status, locked termsSha256, and Ed25519 completion seal",
         "parameters": [
-          { "name": "envelopeId", "in": "path", "required": true, "schema": { "type": "string" } },
-          { "name": "token", "in": "query", "required": false, "schema": { "type": "string" } }
+          {
+            "name": "envelopeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Sanitized envelope state and auditTrail" }
+          "200": {
+            "description": "Sanitized envelope state and auditTrail"
+          }
         }
       }
     },
     "/v1/envelopes/{envelopeId}/sign": {
       "post": {
         "operationId": "signAgreementEnvelope",
-        "summary": "Execute a counterparty signature slot (15 U.S.C. § 7001 E-SIGN) and mint Ed25519 seal on completion",
+        "summary": "Execute a counterparty signature slot (15 U.S.C. \u00a7 7001 E-SIGN) and mint Ed25519 seal on completion",
         "parameters": [
-          { "name": "envelopeId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "envelopeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "requestBody": {
           "required": true,
@@ -360,23 +677,48 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["legalName", "consentAccepted"],
+                "required": [
+                  "legalName",
+                  "consentAccepted"
+                ],
                 "properties": {
-                  "slotId": { "type": "string" },
-                  "signerToken": { "type": "string" },
-                  "inStudioCoSign": { "type": "boolean" },
-                  "legalName": { "type": "string" },
-                  "email": { "type": "string" },
-                  "signatureMode": { "type": "string", "enum": ["drawn", "typed"] },
-                  "strokes": { "type": "array" },
-                  "consentAccepted": { "type": "boolean" }
+                  "slotId": {
+                    "type": "string"
+                  },
+                  "signerToken": {
+                    "type": "string"
+                  },
+                  "inStudioCoSign": {
+                    "type": "boolean"
+                  },
+                  "legalName": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "signatureMode": {
+                    "type": "string",
+                    "enum": [
+                      "drawn",
+                      "typed"
+                    ]
+                  },
+                  "strokes": {
+                    "type": "array"
+                  },
+                  "consentAccepted": {
+                    "type": "boolean"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Updated envelope state (with Ed25519 seal when all parties have signed)" }
+          "200": {
+            "description": "Updated envelope state (with Ed25519 seal when all parties have signed)"
+          }
         }
       }
     },
@@ -385,10 +727,19 @@
         "operationId": "downloadEnvelopePdf",
         "summary": "Download live PDF (Draft, Partially Signed, or Fully Executed + Certificate of Execution)",
         "parameters": [
-          { "name": "envelopeId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "envelopeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Vector PDF 1.4 stream (application/pdf)" }
+          "200": {
+            "description": "Vector PDF 1.4 stream (application/pdf)"
+          }
         }
       }
     },
@@ -397,7 +748,9 @@
         "operationId": "getEnvelopeEd25519PublicKey",
         "summary": "Fetch RFC 8032 Ed25519 public key (JWK) for offline seal verification",
         "responses": {
-          "200": { "description": "Ed25519 JWK public key" }
+          "200": {
+            "description": "Ed25519 JWK public key"
+          }
         }
       }
     },
@@ -406,7 +759,39 @@
         "operationId": "createMusicCpqDealQuote",
         "summary": "Create a configurable Music CPQ Quote-to-Cash proposal (/q/:dealId) with optional X-Orphestra-Partner-Subaccount isolation and 10,000-bps Connect payout splits",
         "responses": {
-          "201": { "description": "Created CPQ deal record, short /q/:dealId URL, and optional payout split schedule" }
+          "201": {
+            "description": "Created CPQ deal record, short /q/:dealId URL, and optional payout split schedule"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "projectTitle"
+                ],
+                "properties": {
+                  "projectTitle": {
+                    "type": "string"
+                  },
+                  "studioName": {
+                    "type": "string"
+                  },
+                  "clientName": {
+                    "type": "string"
+                  },
+                  "baseFeeUsd": {
+                    "type": "number"
+                  },
+                  "depositPct": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -415,10 +800,19 @@
         "operationId": "getMusicCpqDealQuote",
         "summary": "Fetch live Music CPQ quote totals, selected line items, linked contract status, and Stage-0 intake handoff",
         "parameters": [
-          { "name": "dealId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "dealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Formatted Music CPQ quote object" }
+          "200": {
+            "description": "Formatted Music CPQ quote object"
+          }
         }
       }
     },
@@ -427,10 +821,19 @@
         "operationId": "acceptAndSealMusicCpqDealQuote",
         "summary": "Atomically lock client add-ons, co-sign 2/2 Ed25519 contract, and provision Stage-0 24-Bit Stem Intake room",
         "parameters": [
-          { "name": "dealId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "dealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Locked CPQ deal, executed Ed25519 envelope, and Stage-0 stem intake URL" }
+          "200": {
+            "description": "Locked CPQ deal, executed Ed25519 envelope, and Stage-0 stem intake URL"
+          }
         }
       }
     },
@@ -439,7 +842,9 @@
         "operationId": "calculateStripeConnectPayoutSplits",
         "summary": "Calculate exact-penny 10,000-bps (100.00%) collaborator & beat-marketplace Stripe Connect split payout transfers",
         "responses": {
-          "200": { "description": "Exact-cent largest-remainder Connect transfer schedule across all collaborators" }
+          "200": {
+            "description": "Exact-cent largest-remainder Connect transfer schedule across all collaborators"
+          }
         }
       }
     },
@@ -448,7 +853,9 @@
         "operationId": "provisionEmbeddedPartnerSandbox",
         "summary": "Issue an embedded platform Partner ID (ptnr_...), token, HMAC webhook secret, and drop-in OrphestraEmbed snippet",
         "responses": {
-          "201": { "description": "Partner sandbox credentials and embed snippet" }
+          "201": {
+            "description": "Partner sandbox credentials and embed snippet"
+          }
         }
       }
     },
@@ -457,10 +864,19 @@
         "operationId": "listPartnerSubaccountActivity",
         "summary": "Retrieve multi-tenant creator subaccount quotes, stem intakes, contracts, and GMV (requires X-Orphestra-Partner-Token)",
         "parameters": [
-          { "name": "partnerId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "partnerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Per-subaccount Quote-to-Cash ledger" }
+          "200": {
+            "description": "Per-subaccount Quote-to-Cash ledger"
+          }
         }
       }
     },
@@ -469,10 +885,19 @@
         "operationId": "configurePartnerSignedWebhook",
         "summary": "Configure SSRF-checked HTTPS webhook receiving HMAC-SHA256 X-Orphestra-Webhook-Signature subaccount events",
         "parameters": [
-          { "name": "partnerId", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "partnerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Saved partner webhook configuration and HMAC signing secret" }
+          "200": {
+            "description": "Saved partner webhook configuration and HMAC signing secret"
+          }
         }
       }
     },
@@ -481,10 +906,19 @@
         "operationId": "getStudioOembedIframe",
         "summary": "oEmbed 1.0 provider for Notion, Coda, Linear, Confluence, and Webflow embeds",
         "parameters": [
-          { "name": "url", "in": "query", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "oEmbed 1.0 rich iframe payload" }
+          "200": {
+            "description": "oEmbed 1.0 rich iframe payload"
+          }
         }
       }
     },
@@ -493,7 +927,9 @@
         "operationId": "handleSlackOrphestraCommand",
         "summary": "Slack /orphestra slash command endpoint supporting quote, intake, and split subcommands",
         "responses": {
-          "200": { "description": "Slack Block Kit response" }
+          "200": {
+            "description": "Slack Block Kit response"
+          }
         }
       }
     },
@@ -502,9 +938,15 @@
         "operationId": "handleDiscordOrphestraInteraction",
         "summary": "Discord HTTP Interactions Endpoint (strict Ed25519 signature verification via ORPHESTRA_DISCORD_PUBLIC_KEY) supporting PING/PONG and /orphestra quote, intake, split, and markers",
         "responses": {
-          "200": { "description": "Discord interaction response (PONG or embed)" },
-          "401": { "description": "Invalid or missing Ed25519 signature" },
-          "503": { "description": "ORPHESTRA_DISCORD_PUBLIC_KEY not configured" }
+          "200": {
+            "description": "Discord interaction response (PONG or embed)"
+          },
+          "401": {
+            "description": "Invalid or missing Ed25519 signature"
+          },
+          "503": {
+            "description": "ORPHESTRA_DISCORD_PUBLIC_KEY not configured"
+          }
         }
       }
     },
@@ -513,7 +955,9 @@
         "operationId": "createAutomationSessionPack",
         "summary": "Zapier, Make, n8n, Calendly, Dubsado & HoneyBook flat-JSON action creating a linked CPQ Quote + Stem Intake + Deal Memo",
         "responses": {
-          "201": { "description": "Linked session pack URLs and workspace passkey" }
+          "201": {
+            "description": "Linked session pack URLs and workspace passkey"
+          }
         }
       }
     },
@@ -527,24 +971,47 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["invoice_id"],
+                "required": [
+                  "invoice_id"
+                ],
                 "properties": {
-                  "provider": { "type": "string", "description": "quickbooks | honeybook | dubsado | xero" },
-                  "invoice_id": { "type": "string" },
-                  "deal_id": { "type": "string" },
-                  "intake_id": { "type": "string" },
-                  "room_id": { "type": "string" },
-                  "amount_paid_usd": { "type": "number" },
-                  "workspace_key": { "type": "string" }
+                  "provider": {
+                    "type": "string",
+                    "description": "quickbooks | honeybook | dubsado | xero"
+                  },
+                  "invoice_id": {
+                    "type": "string"
+                  },
+                  "deal_id": {
+                    "type": "string"
+                  },
+                  "intake_id": {
+                    "type": "string"
+                  },
+                  "room_id": {
+                    "type": "string"
+                  },
+                  "amount_paid_usd": {
+                    "type": "number"
+                  },
+                  "workspace_key": {
+                    "type": "string"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Settlement recorded on deal/intake/room and escrow transparency ledger" },
-          "403": { "description": "Unauthorized — requires X-Orphestra-Manage-Token, owning workspace Bearer key, or X-Orphestra-Webhook-Secret" },
-          "404": { "description": "Target deal/intake/room not found" }
+          "200": {
+            "description": "Settlement recorded on deal/intake/room and escrow transparency ledger"
+          },
+          "403": {
+            "description": "Unauthorized \u2014 requires X-Orphestra-Manage-Token, owning workspace Bearer key, or X-Orphestra-Webhook-Secret"
+          },
+          "404": {
+            "description": "Target deal/intake/room not found"
+          }
         }
       }
     },
@@ -558,23 +1025,58 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["text"],
+                "required": [
+                  "text"
+                ],
                 "properties": {
-                  "text": { "type": "string" },
-                  "format": { "type": "string", "enum": ["json", "reaper_csv", "protools_txt", "midi"], "default": "json" },
-                  "trackTitle": { "type": "string" },
-                  "defaultAuthor": { "type": "string" },
-                  "bpm": { "type": "number", "default": 120 },
-                  "sampleRate": { "type": "integer", "default": 48000 },
-                  "fps": { "type": "integer", "enum": [24, 25, 30], "default": 30 }
+                  "text": {
+                    "type": "string"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "json",
+                      "reaper_csv",
+                      "protools_txt",
+                      "midi"
+                    ],
+                    "default": "json"
+                  },
+                  "trackTitle": {
+                    "type": "string"
+                  },
+                  "defaultAuthor": {
+                    "type": "string"
+                  },
+                  "bpm": {
+                    "type": "number",
+                    "default": 120
+                  },
+                  "sampleRate": {
+                    "type": "integer",
+                    "default": 48000
+                  },
+                  "fps": {
+                    "type": "integer",
+                    "enum": [
+                      24,
+                      25,
+                      30
+                    ],
+                    "default": 30
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "Parsed markers JSON or downloadable DAW marker file" },
-          "400": { "description": "No timestamped notes detected or invalid format" }
+          "200": {
+            "description": "Parsed markers JSON or downloadable DAW marker file"
+          },
+          "400": {
+            "description": "No timestamped notes detected or invalid format"
+          }
         }
       }
     },
@@ -588,23 +1090,59 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["markers"],
+                "required": [
+                  "markers"
+                ],
                 "properties": {
-                  "format": { "type": "string", "enum": ["reaper_csv", "protools_txt", "midi"] },
-                  "trackTitle": { "type": "string" },
-                  "bpm": { "type": "number", "default": 120 },
-                  "sampleRate": { "type": "integer", "default": 48000 },
-                  "fps": { "type": "integer", "enum": [24, 25, 30], "default": 30 },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "reaper_csv",
+                      "protools_txt",
+                      "midi"
+                    ]
+                  },
+                  "trackTitle": {
+                    "type": "string"
+                  },
+                  "bpm": {
+                    "type": "number",
+                    "default": 120
+                  },
+                  "sampleRate": {
+                    "type": "integer",
+                    "default": 48000
+                  },
+                  "fps": {
+                    "type": "integer",
+                    "enum": [
+                      24,
+                      25,
+                      30
+                    ],
+                    "default": 30
+                  },
                   "markers": {
                     "type": "array",
                     "items": {
                       "type": "object",
-                      "required": ["timestampSec", "comment"],
+                      "required": [
+                        "timestampSec",
+                        "comment"
+                      ],
                       "properties": {
-                        "timestampSec": { "type": "number" },
-                        "comment": { "type": "string" },
-                        "author": { "type": "string" },
-                        "version": { "type": "integer" }
+                        "timestampSec": {
+                          "type": "number"
+                        },
+                        "comment": {
+                          "type": "string"
+                        },
+                        "author": {
+                          "type": "string"
+                        },
+                        "version": {
+                          "type": "integer"
+                        }
                       }
                     }
                   }
@@ -614,7 +1152,9 @@
           }
         },
         "responses": {
-          "200": { "description": "Attachment file (.csv, .txt, or audio/midi .mid)" }
+          "200": {
+            "description": "Attachment file (.csv, .txt, or audio/midi .mid)"
+          }
         }
       }
     },
@@ -623,14 +1163,384 @@
         "operationId": "getRoomDawMarkers",
         "summary": "Fetch stored client mix notes for a room as JSON or downloadable REAPER CSV, Pro Tools TXT, or binary MIDI marker file",
         "parameters": [
-          { "name": "roomId", "in": "path", "required": true, "schema": { "type": "string" } },
-          { "name": "format", "in": "query", "required": false, "schema": { "type": "string", "enum": ["json", "reaper_csv", "protools_txt", "midi"], "default": "json" } },
-          { "name": "bpm", "in": "query", "required": false, "schema": { "type": "number", "default": 120 } },
-          { "name": "sampleRate", "in": "query", "required": false, "schema": { "type": "integer", "default": 48000 } }
+          {
+            "name": "roomId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "reaper_csv",
+                "protools_txt",
+                "midi"
+              ],
+              "default": "json"
+            }
+          },
+          {
+            "name": "bpm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 120
+            }
+          },
+          {
+            "name": "sampleRate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 48000
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "Normalized marker JSON or downloadable DAW marker file" },
-          "404": { "description": "Room not found in registry" }
+          "200": {
+            "description": "Normalized marker JSON or downloadable DAW marker file"
+          },
+          "404": {
+            "description": "Room not found in registry"
+          }
+        }
+      }
+    },
+    "/v1/provenance/fingerprint": {
+      "post": {
+        "operationId": "computeAudioFingerprint",
+        "summary": "Compute SHA-256, hard-bound PCM hash, and SimHash-64 (orphestra_afp_v1)",
+        "description": "Stateless, zero-storage audio fingerprinting. orphestra_afp_v1 is ISCC-inspired (not an ISO 24138 registered ISCC).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "wavBase64"
+                ],
+                "properties": {
+                  "wavBase64": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Fingerprint receipt"
+          },
+          "400": {
+            "description": "Invalid WAV input"
+          },
+          "429": {
+            "description": "Rate limit (90/hr/IP anonymous)"
+          }
+        }
+      }
+    },
+    "/v1/provenance/sign-wav": {
+      "post": {
+        "operationId": "signWavProvenanceManifest",
+        "summary": "Embed an Ed25519-signed RIFF ORPH manifest chunk into a WAV (PCM untouched)",
+        "description": "Stateless signing using Orphestra Ed25519 key. RIFF ORPH is not CA-issued X.509/COSE C2PA Content Credentials.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "wavBase64"
+                ],
+                "properties": {
+                  "wavBase64": {
+                    "type": "string"
+                  },
+                  "trackTitle": {
+                    "type": "string"
+                  },
+                  "creatorDeclaration": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed WAV base64 + manifest"
+          },
+          "400": {
+            "description": "Invalid WAV input"
+          }
+        }
+      }
+    },
+    "/v1/provenance/verify-wav": {
+      "post": {
+        "operationId": "verifyWavProvenanceManifest",
+        "summary": "Verify RIFF ORPH Ed25519 signature and hard-bound PCM SHA-256",
+        "description": "Returns authentic_bit_exact, tampered_audio_after_signing, tampered_manifest_signature, or no_orph_manifest.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "wavBase64"
+                ],
+                "properties": {
+                  "wavBase64": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verification verdict"
+          },
+          "400": {
+            "description": "Invalid WAV input"
+          }
+        }
+      }
+    },
+    "/v1/provenance/ab-session-plan": {
+      "post": {
+        "operationId": "generateAbSessionPlan",
+        "summary": "Generate deterministic HMAC-SHA256 24-bit+CRC8 A/B switching watermark plan",
+        "description": "Plans 16.7M unique session playlists from 2x storage. Live AAC/HLS transcoding requires ffmpeg.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "assetId",
+                  "sessionId"
+                ],
+                "properties": {
+                  "assetId": {
+                    "type": "string"
+                  },
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "segmentCount": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A/B session switching plan"
+          }
+        }
+      }
+    },
+    "/v1/provenance/ab-session-decode": {
+      "post": {
+        "operationId": "decodeAbSessionLeak",
+        "summary": "Attribute observed A/B switching bits to the closest candidate session ID",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "observedBits",
+                  "assetId",
+                  "candidateSessionIds"
+                ],
+                "properties": {
+                  "observedBits": {
+                    "type": "string"
+                  },
+                  "assetId": {
+                    "type": "string"
+                  },
+                  "candidateSessionIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matched session attribution"
+          }
+        }
+      }
+    },
+    "/v1/qc-pack/checkout": {
+      "post": {
+        "operationId": "createQcPackCheckout",
+        "summary": "Create one-time $4.99 Release QC Pack Stripe Checkout session",
+        "responses": {
+          "200": {
+            "description": "Stripe Checkout URL"
+          },
+          "503": {
+            "description": "Disabled by env flag"
+          }
+        }
+      }
+    },
+    "/v1/qc-pack/status": {
+      "get": {
+        "operationId": "getQcPackCheckoutStatus",
+        "summary": "Server-verify Release QC Pack payment status by Stripe session_id",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified status"
+          },
+          "400": {
+            "description": "Invalid session ID"
+          },
+          "404": {
+            "description": "Product mismatch"
+          }
+        }
+      }
+    },
+    "/v1/qc-pack/sign-manifest": {
+      "post": {
+        "operationId": "signReleaseQcManifest",
+        "summary": "Sign a zero-upload Release QC Pack JSON manifest of local WAV SHA-256 hashes & specs with Orphestra Ed25519",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sessionId",
+                  "tracks"
+                ],
+                "properties": {
+                  "sessionId": {
+                    "type": "string",
+                    "description": "Paid Stripe Checkout session_id for release_qc_pack"
+                  },
+                  "tracks": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 250,
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ed25519-signed manifest verifiable offline via /v1/envelopes/public-key"
+          },
+          "400": {
+            "description": "Invalid tracks or disallowed audio payload field"
+          },
+          "402": {
+            "description": "Checkout session unpaid"
+          },
+          "404": {
+            "description": "Session product mismatch"
+          }
+        }
+      }
+    },
+    "/v1/deals/presets": {
+      "get": {
+        "operationId": "listMusicQuotePresets",
+        "summary": "List configurable Music CPQ quote templates and default add-ons",
+        "responses": {
+          "200": {
+            "description": "Available Music CPQ presets"
+          }
+        }
+      }
+    },
+    "/v1/intakes": {
+      "post": {
+        "operationId": "createStemIntake",
+        "summary": "Create a Stage-0 pre-session 24-bit WAV stem intake & optional deal memo link",
+        "responses": {
+          "201": {
+            "description": "Stem intake room created"
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "projectTitle"
+                ],
+                "properties": {
+                  "projectTitle": {
+                    "type": "string"
+                  },
+                  "studioName": {
+                    "type": "string"
+                  },
+                  "clientName": {
+                    "type": "string"
+                  },
+                  "quotedFeeUsd": {
+                    "type": "number"
+                  },
+                  "depositPct": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

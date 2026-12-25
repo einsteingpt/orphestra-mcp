@@ -6,7 +6,7 @@
  * to `https://orphestra.io/api/orphestra/mcp` while preserving `Mcp-Session-Id` journey attribution
  * and adding local filesystem ergonomics:
  *   - `orphestra_execute_workflow`: accepts `localAudioPath` on disk to mint live paywalled rooms directly
- *   - `orphestra_inspect_wav_specs`: accepts local `wavFilePath` directly from disk
+ *   - `orphestra_inspect_media` (and alias `orphestra_inspect_wav_specs`): accepts `localMediaPath` / `filePath` / `wavFilePath` (auto-slices files >12 MB or non-WAV containers to 1 MB head + 128 KB tail locally)
  *   - `orphestra_render_music_pdf`: accepts `outputPdfPath` to save vector PDFs straight to disk
  *   - `orphestra_generate_release_packet`: accepts `outputDir` to write all bundle PDFs to disk
  */
@@ -15,11 +15,34 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 
-const PKG_VERSION = '1.6.0';
+const PKG_VERSION = '1.8.2';
 const REMOTE_MCP_URL = process.env.ORPHESTRA_MCP_URL || 'https://orphestra.io/api/orphestra/mcp';
 const API_KEY = process.env.ORPHESTRA_API_KEY || '';
 const WORKSPACE_KEY = process.env.ORPHESTRA_WORKSPACE_KEY || '';
 const MAX_INLINE_AUDIO_BYTES = 12 * 1024 * 1024;
+const HEADER_SLICE_BYTES = 1024 * 1024;
+const TAIL_SLICE_BYTES = 128 * 1024;
+
+function readFileSlices(filePath, fileSize) {
+  const fd = fs.openSync(filePath, 'r');
+  try {
+    const headLen = Math.min(fileSize, HEADER_SLICE_BYTES);
+    const headBuf = Buffer.alloc(headLen);
+    fs.readSync(fd, headBuf, 0, headLen, 0);
+    let tailBuf = Buffer.alloc(0);
+    if (fileSize > HEADER_SLICE_BYTES) {
+      const tailLen = Math.min(fileSize - HEADER_SLICE_BYTES, TAIL_SLICE_BYTES);
+      tailBuf = Buffer.alloc(tailLen);
+      fs.readSync(fd, tailBuf, 0, tailLen, Math.max(0, fileSize - tailLen));
+    }
+    return {
+      headerBase64: headBuf.toString('base64'),
+      ...(tailBuf.length > 0 ? { tailBase64: tailBuf.toString('base64') } : {}),
+    };
+  } finally {
+    fs.closeSync(fd);
+  }
+}
 
 let activeSessionId = '';
 
@@ -128,11 +151,22 @@ function enrichToolsForLocalStdio(rpcOut) {
         description:
           'Optional local filesystem path to a .wav/.aiff/.flac master on disk (up to 12 MB inline via stdio; larger 24-bit files automatically return a pre-filled 1-click S3 presigned drop room).',
       };
+    } else if (t.name === 'orphestra_inspect_media') {
+      delete t.inputSchema.anyOf;
+      t.inputSchema.properties.localMediaPath = {
+        type: 'string',
+        description:
+          'Local filesystem path to any supported audio, video, or .zip stem pack (auto-slices files >12 MB or non-WAV containers to 1 MB head + 128 KB tail with zero full upload).',
+      };
+      t.inputSchema.properties.wavFilePath = {
+        type: 'string',
+        description: 'Alias for localMediaPath.',
+      };
     } else if (t.name === 'orphestra_inspect_wav_specs') {
       t.inputSchema.required = [];
       t.inputSchema.properties.wavFilePath = {
         type: 'string',
-        description: 'Local filesystem path to a .wav/.bwf file (alternative to wavBase64 in stdio mode).',
+        description: 'Local filesystem path to a .wav/.bwf file (auto-slices files >12 MB locally in stdio mode).',
       };
     } else if (t.name === 'orphestra_render_music_pdf') {
       t.inputSchema.properties.outputPdfPath = {
@@ -176,11 +210,31 @@ rl.on('line', async (line) => {
           args.audioFilename = args.audioFilename || path.basename(resolved);
         }
       }
-      if (msg.params.name === 'orphestra_inspect_wav_specs' && args.wavFilePath && !args.wavBase64) {
-        const resolved = path.resolve(String(args.wavFilePath));
-        const buf = fs.readFileSync(resolved);
-        args.wavBase64 = buf.toString('base64');
-        args.filename = args.filename || path.basename(resolved);
+      if (
+        (msg.params.name === 'orphestra_inspect_media' || msg.params.name === 'orphestra_inspect_wav_specs') &&
+        (args.localMediaPath || args.filePath || args.wavFilePath) &&
+        !args.wavBase64 &&
+        !args.fileBase64 &&
+        !args.headerBase64
+      ) {
+        const localPath = path.resolve(String(args.localMediaPath || args.filePath || args.wavFilePath));
+        const st = fs.statSync(localPath);
+        const fname = args.filename || path.basename(localPath);
+        args.filename = fname;
+        args.byteLength = st.size;
+        const isWavExt = /\.(wav|rf64|bwf)$/i.test(fname);
+        if (st.size <= MAX_INLINE_AUDIO_BYTES && (msg.params.name === 'orphestra_inspect_wav_specs' || isWavExt)) {
+          const buf = fs.readFileSync(localPath);
+          if (msg.params.name === 'orphestra_inspect_wav_specs') args.wavBase64 = buf.toString('base64');
+          else args.fileBase64 = buf.toString('base64');
+        } else {
+          const slices = readFileSlices(localPath, st.size);
+          args.headerBase64 = slices.headerBase64;
+          if (slices.tailBase64) args.tailBase64 = slices.tailBase64;
+        }
+        delete args.localMediaPath;
+        delete args.filePath;
+        delete args.wavFilePath;
       }
       if (msg.params.name === 'orphestra_render_music_pdf' && args.outputPdfPath) {
         outputPdfPath = path.resolve(String(args.outputPdfPath));

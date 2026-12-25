@@ -1,6 +1,6 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "maintainers": ["jessebarnard"],
-  "name": "Orphestra — Music Escrow, Split Sheets, Beat Licenses & Leak Tracing",
-  "description": "Ask Claude or ChatGPT to lock unpaid 24-bit mix/master WAVs until clients pay, fix 99.99% songwriter split rounding and generate e-signed split sheets / SoundExchange LODs / beat licenses, pitch unreleased music with silent per-recipient watermarks (no vocal tags), trace leaked clips, and check Spotify/Apple Music WAV loudness & headroom before uploading. Free to start — no signup needed for demos, QC, splits, or PDF drafts."
+  "name": "Orphestra — Media QC, Music Escrow, Split Sheets, Beat Licenses & Leak Tracing",
+  "description": "Ask Claude or ChatGPT to inspect audio (.wav/.rf64/.flac/.aiff/.m4a/.mp3/.ogg/.opus/.aac), .zip stem archives, and MP4/MOV/WebM/MKV containers with zero retained audio (orphestra_inspect_media), lock unpaid 24-bit mix/master WAVs until clients pay, fix 99.99% songwriter split rounding and generate e-signed split sheets / SoundExchange LODs / beat licenses, pitch unreleased music with silent per-recipient watermarks (no vocal tags), and trace leaked clips. Free to start — no signup needed for demos, QC, splits, or PDF drafts."
 }

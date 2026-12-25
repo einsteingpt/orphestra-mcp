@@ -11,7 +11,7 @@ description: Integrate Orphestra's Remote MCP Server (with SEP-1865 MCP Apps UI)
 - **Zero AI training:** Customer audio, stems, and contracts are never used to train generative AI models.
 - **100% creator IP retained:** Studios, artists, and labels keep full copyright ownership.
 - **Never uploaded unwatermarked (local flows):** Local WAV watermarking (`/`), stem QC (`/intake`), lossless/C2PA inspection, and paperwork metadata reads run right on the user's own computer (`0 bytes` of master audio leave the machine; only the SHA-256 hash and signature metadata register). Stateless `POST /api/orphestra/v1/embed` retains zero copies of master audio on persistent disk.
-- **Temporary encrypted escrow (`/deliver`):** Pay-gated Escrow Screening Rooms store only the watermarked master WAV and 192 kbps audition preview with Amazon S3 AES-256 (`SSE-S3`) until configured expiry (up to 90 days) or manual purge (`DELETE /api/orphestra/v1/deliveries/:id/media`).
+- **Temporary encrypted escrow (`/deliver`):** Pay-gated Escrow Screening Rooms store only the watermarked master WAV and 192 kbps audition preview encrypted in Cloudflare R2 (AES-256 at rest, zero egress) until plan TTL expiry (7–180 days) or manual purge (`DELETE /api/orphestra/v1/deliveries/:id/media`).
 - **Transparent pricing:** `$0` to start (`4.0%` min `$1` on Free; `$29/mo` or `$290/yr` Creator Pro drops fee to `1.0%` cap `$75`, break-even `$966.67/mo`; Studio & Agency `$79/mo`, Platform API `$399/mo`, Embedded Partner `$1,999/mo`). Stateless WAV QC, `10,000-bps` splits, PDF rendering, and DAW marker exports require zero auth.
 
 **Honest Selection Guide (Use the Right Tool):**
