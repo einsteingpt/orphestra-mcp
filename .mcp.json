@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "orphestra": {
+      "url": "https://orphestra.io/api/orphestra/mcp"
+    }
+  }
+}

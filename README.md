@@ -1,6 +1,6 @@
 # <img src="https://orphestra.io/assets/orphestra-stripe-icon.png" alt="Orphestra vinyl record logo" width="38" align="absmiddle"> Orphestra — Lock Unpaid Mixes, Split Sheets, Beat Licenses & Leak Tracing (MCP)
 
-[![Orphestra MCP connector](https://glama.ai/mcp/connectors/io.orphestra/music-engine/badges/score.svg)](https://glama.ai/mcp/connectors/io.orphestra/music-engine)
+[![Orphestra MCP connector](https://glama.ai/mcp/connectors/io.orphestra/music-engine/badges/score.svg)](https://glama.ai/mcp/connectors/io.orphestra/music-engine) [![einsteingpt/orphestra-mcp MCP server](https://glama.ai/mcp/servers/einsteingpt/orphestra-mcp/badges/score.svg)](https://glama.ai/mcp/servers/einsteingpt/orphestra-mcp)
 
 Connect Claude, ChatGPT, Cursor, or Antigravity to handle the business side of releasing music — **without vocal tags, chasing unpaid balances, or broken split sheets**. Free to start (no signup required for demos, WAV checks, split math, or PDF drafts).
 

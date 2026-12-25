@@ -28,7 +28,8 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const AUDIO_EXTENSIONS = new Set(['.wav', '.aiff', '.aif', '.flac', '.mp3', '.m4a']);
-const IGNORED_SUFFIXES = ['.asd', '.pkf', '.reapeaks', '.tmp', '.part', '.crdownload', '.ds_store'];
+const IGNORED_SUFFIXES = ['.asd', '.pkf', '.reapeaks', '.tmp', '.part', '.crdownload', '.ds_store', '.gdoc', '.gsheet', '.gslides', '.icloud', '.download'];
+const CLOUD_IGNORED_SEGMENTS = new Set(['.dropbox.cache', '.dropbox', '.trashes', '.trash', '.git', 'node_modules']);
 
 export const DAW_BOUNCE_PRESETS = {
   'logic-pro': {
@@ -111,6 +112,11 @@ function parseArgs(argv) {
     outPath: '',
     manifestOut: '',
     once: false,
+    dryRun: false,
+    excludeExisting: false,
+    printLaunchAgent: false,
+    cloudProvider: 'auto',
+    stateFile: '',
     isrc: '',
     copyNote: false,
     clipboard: true,
@@ -119,7 +125,7 @@ function parseArgs(argv) {
   };
 
   if (args.length === 0) return opts;
-  if (['watch', 'watch-session', 'send', 'paperwork', 'quote', 'qc', 'markers', 'presets', 'install-macos-action', 'help', '--help', '-h'].includes(args[0])) {
+  if (['watch', 'watch-cloud', 'watch-session', 'send', 'paperwork', 'quote', 'qc', 'markers', 'presets', 'install-macos-action', 'help', '--help', '-h'].includes(args[0])) {
     opts.command = args[0].startsWith('-') ? 'help' : args[0];
     if (opts.command !== 'help' && args[1] && !args[1].startsWith('--')) {
       opts.target = args[1];
@@ -159,6 +165,11 @@ function parseArgs(argv) {
     else if (a === '--out' && next) { opts.outPath = next; i++; }
     else if (a === '--manifest-out' && next) { opts.manifestOut = next; i++; }
     else if (a === '--once') { opts.once = true; }
+    else if (a === '--dry-run') { opts.dryRun = true; }
+    else if (a === '--exclude-existing') { opts.excludeExisting = true; }
+    else if (a === '--print-launchagent') { opts.printLaunchAgent = true; }
+    else if (a === '--cloud' && next) { opts.cloudProvider = String(next).toLowerCase(); i++; }
+    else if (a === '--state-file' && next) { opts.stateFile = next; i++; }
     else if (a === '--isrc' && next) { opts.isrc = next; i++; }
     else if (a === '--envelope') { opts.envelope = true; }
     else if (a === '--pass-fee') { opts.passFee = true; }
@@ -691,11 +702,147 @@ export async function scanSessionAudioFiles(sessionDir, opts = {}) {
   return { manifest, outFile };
 }
 
+export function detectCloudSyncFolders(provider = 'auto') {
+  const home = os.homedir();
+  const candidates = [];
+  const wantDropbox = provider === 'auto' || provider === 'dropbox';
+  const wantGdrive = provider === 'auto' || provider === 'gdrive' || provider === 'google-drive';
+
+  if (wantDropbox) {
+    for (const p of [
+      path.join(home, 'Dropbox'),
+      path.join(home, 'Library/CloudStorage/Dropbox'),
+    ]) {
+      if (fs.existsSync(p) && fs.statSync(p).isDirectory()) {
+        candidates.push({ provider: 'dropbox', path: p });
+      }
+    }
+  }
+  if (wantGdrive) {
+    for (const p of [
+      path.join(home, 'Google Drive'),
+      path.join(home, 'Google Drive/My Drive'),
+    ]) {
+      if (fs.existsSync(p) && fs.statSync(p).isDirectory()) {
+        candidates.push({ provider: 'gdrive', path: p });
+      }
+    }
+    const cloudStorage = path.join(home, 'Library/CloudStorage');
+    if (fs.existsSync(cloudStorage)) {
+      try {
+        for (const name of fs.readdirSync(cloudStorage)) {
+          if (/^GoogleDrive-/i.test(name)) {
+            const myDrive = path.join(cloudStorage, name, 'My Drive');
+            const rootDir = path.join(cloudStorage, name);
+            if (fs.existsSync(myDrive) && fs.statSync(myDrive).isDirectory()) {
+              candidates.push({ provider: 'gdrive', path: myDrive });
+            } else if (fs.existsSync(rootDir) && fs.statSync(rootDir).isDirectory()) {
+              candidates.push({ provider: 'gdrive', path: rootDir });
+            }
+          }
+        }
+      } catch {}
+    }
+  }
+  const seen = new Set();
+  return candidates.filter((c) => {
+    const k = path.resolve(c.path);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+function isIgnoredCloudPath(fullPath, rootDir) {
+  const rel = path.relative(rootDir, fullPath);
+  const parts = rel.split(path.sep);
+  for (const seg of parts) {
+    if (!seg) continue;
+    if (CLOUD_IGNORED_SEGMENTS.has(seg.toLowerCase())) return true;
+  }
+  const base = path.basename(fullPath).toLowerCase();
+  if (base === 'icon\r' || base.startsWith('~$') || base.startsWith('.')) return true;
+  return false;
+}
+
+function loadCloudWatchState(stateFile) {
+  const target = stateFile ? path.resolve(stateFile) : path.join(os.homedir(), '.orphestra', 'cloud-watch-state.json');
+  try {
+    if (fs.existsSync(target)) {
+      const parsed = JSON.parse(fs.readFileSync(target, 'utf8'));
+      return { path: target, hashes: new Set(Array.isArray(parsed.processedSha256) ? parsed.processedSha256 : []) };
+    }
+  } catch {}
+  return { path: target, hashes: new Set() };
+}
+
+function saveCloudWatchState(stateObj) {
+  fs.mkdirSync(path.dirname(stateObj.path), { recursive: true, mode: 0o700 });
+  const arr = Array.from(stateObj.hashes).slice(-2000);
+  fs.writeFileSync(stateObj.path, JSON.stringify({ schema: 'orphestra-cloud-watch-state/1.0', updatedAtUtc: new Date().toISOString(), processedSha256: arr }, null, 2) + '\n', { mode: 0o600 });
+}
+
+async function listCloudAudioFilesRecursive(rootDir) {
+  const out = [];
+  async function walk(cur) {
+    let entries = [];
+    try {
+      entries = await fs.promises.readdir(cur, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const ent of entries) {
+      const full = path.join(cur, ent.name);
+      if (isIgnoredCloudPath(full, rootDir)) continue;
+      if (ent.isDirectory()) {
+        await walk(full);
+      } else if (ent.isFile() && isSupportedBounceFile(full)) {
+        out.push(full);
+      }
+    }
+  }
+  await walk(rootDir);
+  return out.sort();
+}
+
+export function buildCloudWatchLaunchAgentPlist(scriptPath, targetDirs, opts) {
+  const nodeBin = process.execPath;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const args = [
+    nodeBin,
+    path.resolve(scriptPath),
+    'watch-cloud',
+    ...(targetDirs[0] ? [targetDirs[0]] : []),
+    '--cloud',
+    opts.cloudProvider || 'auto',
+    '--exclude-existing',
+    '--studio',
+    opts.studio || 'Studio Session',
+    '--price',
+    String(opts.price || 350),
+  ];
+  if (opts.passFee) args.push('--pass-fee');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>io.orphestra.drop.cloudwatch</string>
+  <key>ProgramArguments</key><array>
+${args.map((a) => `    <string>${esc(a)}</string>`).join('\n')}
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>${esc(path.join(os.homedir(), '.orphestra/cloud-watch.out.log'))}</string>
+  <key>StandardErrorPath</key><string>${esc(path.join(os.homedir(), '.orphestra/cloud-watch.err.log'))}</string>
+</dict></plist>
+`;
+}
+
 function printHelp() {
   console.log(`
 Orphestra Drop™ — Zero-Click DAW Bounce Watcher, Quotes, WAV QC & Paywall CLI
 Usage:
   node orphestra-drop.mjs watch                <BouncesFolder> [--daw logic-pro|pro-tools|ableton|fl-studio|reaper] [options]
+  node orphestra-drop.mjs watch-cloud          [SyncedCloudFolder] [--cloud auto|dropbox|gdrive] [--exclude-existing] [--dry-run] [--once] [--print-launchagent]
   node orphestra-drop.mjs watch-session        <AudioFilesDir> [--manifest-out <path>] [--once] [--json]
   node orphestra-drop.mjs send                 <AudioFile.wav> [--daw logic-pro|pro-tools|ableton|fl-studio|reaper] [options]
   node orphestra-drop.mjs quote                <AudioFileOrTitle> [--price 500] [--client "Artist"]
@@ -733,7 +880,7 @@ async function runCli() {
     }
     return;
   }
-  if (opts.command === 'help' || (!opts.target && !['install-macos-action', 'markers'].includes(opts.command))) {
+  if (opts.command === 'help' || (!opts.target && !['install-macos-action', 'markers', 'watch-cloud'].includes(opts.command))) {
     printHelp();
     process.exit(opts.command === 'help' ? 0 : 1);
   }
@@ -853,6 +1000,99 @@ async function runCli() {
       });
     } catch {
       console.log('Recursive fs.watch unavailable on this OS; re-run with --once after recording.');
+    }
+    return;
+  }
+
+  if (opts.command === 'watch-cloud') {
+    const detected = opts.target
+      ? [{ provider: opts.cloudProvider === 'auto' ? 'custom' : opts.cloudProvider, path: path.resolve(opts.target) }]
+      : detectCloudSyncFolders(opts.cloudProvider);
+    if (opts.printLaunchAgent) {
+      console.log(buildCloudWatchLaunchAgentPlist(fileURLToPath(import.meta.url), detected.map((d) => d.path), opts));
+      return;
+    }
+    const validRoots = detected.filter((d) => fs.existsSync(d.path) && fs.statSync(d.path).isDirectory());
+    if (!validRoots.length) {
+      const msg = `No synced ${opts.cloudProvider} folder found. Pass a folder path explicitly, e.g. watch-cloud ~/Dropbox/Bounces.`;
+      if (opts.json) console.log(JSON.stringify({ ok: false, error: msg, detected: [] }));
+      else console.error(msg);
+      process.exit(1);
+    }
+
+    const stateObj = loadCloudWatchState(opts.stateFile);
+    const inFlightPaths = new Set();
+
+    const processCandidate = async (fullPath, rootDir) => {
+      if (inFlightPaths.has(fullPath) || isIgnoredCloudPath(fullPath, rootDir) || !isSupportedBounceFile(fullPath)) return null;
+      inFlightPaths.add(fullPath);
+      try {
+        if (!opts.dryRun) {
+          const settled = await waitForDawBounceToSettle(fullPath, opts.once ? 150 : 850, opts.once ? 5000 : 90000);
+          if (!settled) return null;
+        }
+        const buf = await fs.promises.readFile(fullPath);
+        const hash = crypto.createHash('sha256').update(buf).digest('hex');
+        if (stateObj.hashes.has(hash)) return null;
+        if (opts.dryRun) {
+          return { action: 'would_upload', file: fullPath, bytes: buf.length, sha256: hash };
+        }
+        const res = await mintPaywalledBounce(fullPath, opts);
+        stateObj.hashes.add(hash);
+        saveCloudWatchState(stateObj);
+        return { action: 'uploaded', file: fullPath, sha256: hash, shareUrl: res.shareUrl, deliveryId: res.deliveryId };
+      } finally {
+        inFlightPaths.delete(fullPath);
+      }
+    };
+
+    const existingResults = [];
+    for (const root of validRoots) {
+      const files = await listCloudAudioFilesRecursive(root.path);
+      if (opts.excludeExisting) {
+        for (const f of files) {
+          try {
+            const buf = await fs.promises.readFile(f);
+            stateObj.hashes.add(crypto.createHash('sha256').update(buf).digest('hex'));
+          } catch {}
+        }
+        if (!opts.dryRun) saveCloudWatchState(stateObj);
+        continue;
+      }
+      for (const f of files) {
+        try {
+          const r = await processCandidate(f, root.path);
+          if (r) existingResults.push({ provider: root.provider, ...r });
+        } catch (err) {
+          existingResults.push({ provider: root.provider, action: 'error', file: f, error: err.message });
+        }
+      }
+    }
+
+    if (opts.once) {
+      console.log(opts.json
+        ? JSON.stringify({ ok: true, dryRun: opts.dryRun, roots: validRoots, stateFile: stateObj.path, results: existingResults }, null, 2)
+        : `\n✓ Cloud scan complete (${validRoots.length} root(s), ${existingResults.length} action(s), dryRun=${opts.dryRun})\n` +
+          existingResults.map((r) => `  [${r.action}] ${path.basename(r.file)}${r.shareUrl ? ' -> ' + r.shareUrl : (r.error ? ' (' + r.error + ')' : '')}`).join('\n') + '\n');
+      return;
+    }
+
+    console.log(`Watching ${validRoots.length} synced cloud folder(s): ${validRoots.map((r) => `${r.provider}:${r.path}`).join(', ')}`);
+    for (const root of validRoots) {
+      try {
+        fs.watch(root.path, { recursive: true }, (_ev, fname) => {
+          if (!fname) return;
+          const full = path.join(root.path, String(fname));
+          processCandidate(full, root.path)
+            .then((r) => {
+              if (r && r.shareUrl) console.log(`✓ [${root.provider}] ${path.basename(full)} -> ${r.shareUrl}`);
+              else if (r && r.action === 'would_upload') console.log(`[dry-run] [${root.provider}] ${path.basename(full)} (${r.bytes} B)`);
+            })
+            .catch((e) => console.error(`✗ [${root.provider}] ${path.basename(full)}: ${e.message}`));
+        });
+      } catch {
+        console.log(`Recursive fs.watch unavailable for ${root.path}; re-run with --once via cron/LaunchAgent.`);
+      }
     }
     return;
   }

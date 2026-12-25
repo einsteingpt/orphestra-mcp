@@ -15,7 +15,27 @@
     "url": "https://github.com/einsteingpt/orphestra-mcp",
     "source": "github"
   },
-  "version": "1.8.1",
+  "version": "1.8.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "orphestra-mcp",
+      "version": "1.8.2",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ORPHESTRA_API_KEY",
+          "description": "Optional free developer sandbox or Studio Pro API key for audio watermarking and 0% platform fee endpoints.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

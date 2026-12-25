@@ -1,5 +1,5 @@
 /**
- * Orphestra Zero-Dependency JavaScript / TypeScript ESM SDK (`orphestra-mcp` v1.6.0)
+ * Orphestra Zero-Dependency JavaScript / TypeScript ESM SDK (`orphestra-mcp` v1.8.2)
  * Works in Node.js 18+, Bun, Deno, Cloudflare Workers, Vercel Edge, and Browsers.
  */
 
@@ -12,7 +12,7 @@ export class OrphestraClient {
   }
 
   _headers(extra = {}) {
-    const h = Object.assign({ 'User-Agent': 'orphestra-mcp-sdk/1.6.0' }, extra);
+    const h = Object.assign({ 'User-Agent': 'orphestra-mcp-sdk/1.8.2' }, extra);
     if (this.apiKey) h['X-API-Key'] = this.apiKey;
     if (this.mcpSessionId) h['Mcp-Session-Id'] = this.mcpSessionId;
     return h;

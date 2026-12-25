@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.orphestra/music-engine",
   "title": "Orphestra — Lock Unpaid Mixes, Split Sheets, Beat Licenses & Leak Tracing",
-  "description": "Free-to-start music business MCP server (18 tools): lock 24-bit WAV masters until your client pays, generate e-signed split sheets & beat licenses, pitch unreleased tracks with silent watermarks & listener focus tracking, trace leaked clips, and check Spotify/Apple Music release readiness before uploading. No signup required for demos, QC, splits, or PDF drafts.",
-  "version": "1.8.1",
+  "description": "Zero-AI-training music infrastructure MCP server (18 tools, 100% creator IP retained): human-music -90.3 dBFS leak tracing (unwatermarked masters never uploaded in local/stateless flows), pay-gated 24-bit WAV escrow (3% free / $19/mo 0%), e-signed split sheets & beat licenses, listener focus tracking, and Spotify/Apple Music release readiness checks. Use AudioSeal/WavMark for AI-speech detection, audiowmark for GPL CLI, or Digimarc for broadcast DRM.",
+  "version": "1.8.2",
   "websiteUrl": "https://orphestra.io/developers",
   "remotes": [
     {
@@ -40,6 +40,14 @@
       "orphestra:contracts",
       "orphestra:payments"
     ]
+  },
+  "dataCustody": {
+    "aiTraining": false,
+    "creatorCopyrightRetainedPct": 100,
+    "localZeroUploadTools": true,
+    "statelessEmbedDiskRetention": false,
+    "escrowRoomEncryption": "AES-256 (S3 SSE-S3)",
+    "manualPurgeSupported": true
   },
   "documentation": {
     "openapi": "https://orphestra.io/openapi.json",

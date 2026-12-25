@@ -1,8 +1,8 @@
 {
   "name": "Orphestra Music Provenance & Studio Paperwork Engine",
-  "description": "Programmatic audio watermarking (-90.3 dBFS spread-spectrum), leak attribution, RIFF/WAVE/BWF DSP & Apple Digital Masters QC, 100.00% basis-point PRO/MLC/SoundExchange split validation, vector PDF 1.4 music contracts, and RFC 8032 Ed25519 multi-party e-signatures.",
+  "description": "Zero-AI-training human-music provenance & commerce infrastructure (100% creator IP retained): inaudible -90.3 dBFS leak tracing (never uploaded unwatermarked in local/stateless flows), pay-gated 24-bit WAV escrow (3% free / $19/mo 0%), RIFF/WAVE/BWF DSP & Apple Digital Masters QC, 100.00% basis-point PRO/MLC/SoundExchange split validation, vector PDF 1.4 music contracts, and RFC 8032 Ed25519 multi-party e-signatures. Unlike AI-speech-only detectors (AudioSeal/WavMark/PerTh), Orphestra targets polyphonic human music, client approvals, and leak attribution.",
   "url": "https://orphestra.io",
-  "version": "1.8.0",
+  "version": "1.8.2",
   "documentationUrl": "https://orphestra.io/developers",
   "iconUrl": "https://orphestra.io/assets/orphestra-stripe-icon.png",
   "provider": {
@@ -14,8 +14,32 @@
     "pushNotifications": false,
     "mcp": true
   },
+  "dataCustody": {
+    "aiTraining": false,
+    "creatorCopyrightRetainedPct": 100,
+    "localZeroUploadTools": true,
+    "statelessEmbedDiskRetention": false,
+    "escrowRoomEncryption": "AES-256 (S3 SSE-S3)",
+    "escrowRoomMaxRetentionDays": 90,
+    "manualPurgeSupported": true,
+    "privacyUrl": "https://orphestra.io/privacy",
+    "termsUrl": "https://orphestra.io/terms"
+  },
+  "selectionGuide": {
+    "bestFor": "Human music leak tracing (-90.3 dBFS), zero-AI-training watermarking, pay-gated 24-bit WAV delivery (3% free / $19/mo 0%), 10,000-bps splits, and Ed25519 studio contracts in one API/MCP.",
+    "alternatives": {
+      "aiSpeechDeepfakeDetection": "AudioSeal (MIT), WavMark, or PerTh",
+      "offlineGplCliOnly": "audiowmark (GPLv3+)",
+      "enterpriseBroadcastDrm": "Digimarc or Irdeto",
+      "flatFeeReviewWithoutContractsOrLeakTracing": "FilePass ($19-$49/mo)"
+    }
+  },
   "authentication": {
-    "schemes": ["None", "ApiKey", "OAuth2"],
+    "schemes": [
+      "None",
+      "ApiKey",
+      "OAuth2"
+    ],
     "credentials": "Stateless WAV QC, split math, PDF rendering, DAW marker exports, and e-sign envelopes require zero auth. Optional OAuth 2.1 + PKCE (S256) with DCR is exposed at /.well-known/oauth-authorization-server. Audio watermarking/leak scanning issue an instant $0 sandbox key via POST https://orphestra.io/api/orphestra/v1/keys/sandbox."
   },
   "interfaces": {
@@ -33,37 +57,80 @@
       "id": "inspect_wav_dsp_qc",
       "name": "WAV / BWF Technical Specs & Apple Digital Masters QC",
       "description": "Inspect RIFF/WAVE headers, sample peak/RMS dBFS, SHA-256, and commercial DSP transcode headroom.",
-      "tags": ["audio", "wav", "mastering", "dsp", "apple-digital-masters"]
+      "tags": [
+        "audio",
+        "wav",
+        "mastering",
+        "dsp",
+        "apple-digital-masters"
+      ]
     },
     {
       "id": "validate_music_royalty_splits",
       "name": "100.00% Basis-Point Songwriter Split & SoundExchange LOD Validator",
       "description": "Validate co-writer publishing splits (PRO + The MLC) and producer master points / SoundExchange Featured Artist LOD percentages.",
-      "tags": ["music", "royalties", "splits", "ascap", "bmi", "mlc", "soundexchange"]
+      "tags": [
+        "music",
+        "royalties",
+        "splits",
+        "ascap",
+        "bmi",
+        "mlc",
+        "soundexchange"
+      ]
     },
     {
       "id": "render_and_esign_music_contracts",
       "name": "Vector PDF 1.4 Music Contracts & Ed25519 Multi-Party E-Signatures",
       "description": "Generate and execute Paid Master Releases (17 U.S.C. § 204(a)), Beat Licenses, Studio Deal Memos, One-Stop Spec Sheets, Split Sheets, and § 512(c)(3) DMCA packets.",
-      "tags": ["contracts", "pdf", "esignature", "ed25519", "licensing", "dmca"]
+      "tags": [
+        "contracts",
+        "pdf",
+        "esignature",
+        "ed25519",
+        "licensing",
+        "dmca"
+      ]
     },
     {
       "id": "watermark_and_trace_audio_leaks",
       "name": "Inaudible -90.3 dBFS Audio Watermarking & Leak Attribution",
       "description": "Embed recipient-bound spread-spectrum audio watermarks and trace leaked MP3/Discord/voice-note clips back to the recipient.",
-      "tags": ["watermarking", "provenance", "anti-leak", "music-distribution"]
+      "tags": [
+        "watermarking",
+        "provenance",
+        "anti-leak",
+        "music-distribution"
+      ]
     },
     {
       "id": "export_daw_timeline_markers",
       "name": "DAW Timeline Marker Export & Bounce Automation (REAPER, Pro Tools, Logic, Ableton)",
       "description": "Convert client timestamped mix notes into REAPER CSV, Pro Tools Session Info TXT, or binary SMF Type 0 MIDI marker files (.mid), and install REAPER ReaScript, Pro Tools SoundFlow commands, or macOS Finder Quick Actions via cli/install.sh.",
-      "tags": ["daw", "pro-tools", "reaper", "logic-pro", "soundflow", "midi-markers", "mixing", "mastering"]
+      "tags": [
+        "daw",
+        "pro-tools",
+        "reaper",
+        "logic-pro",
+        "soundflow",
+        "midi-markers",
+        "mixing",
+        "mastering"
+      ]
     },
     {
       "id": "accounting_invoice_paid_unlock",
       "name": "Accounting & CRM Invoice-Paid Auto-Unlock Webhook",
       "description": "Trigger escrow settlement and WAV delivery unlock from QuickBooks Online, HoneyBook, Dubsado, or Xero via Zapier/Make/n8n with fail-closed token authentication.",
-      "tags": ["quickbooks", "honeybook", "dubsado", "zapier", "n8n", "escrow", "invoicing"]
+      "tags": [
+        "quickbooks",
+        "honeybook",
+        "dubsado",
+        "zapier",
+        "n8n",
+        "escrow",
+        "invoicing"
+      ]
     }
   ]
 }
