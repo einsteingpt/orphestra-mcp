@@ -44,7 +44,7 @@ if (argv.includes('--help') || argv.includes('-h')) {
       '  claude mcp add --transport http orphestra https://orphestra.io/api/orphestra/mcp',
       '',
       'Optional Environment Variables:',
-      '  ORPHESTRA_API_KEY   Optional Studio Pro / Sandbox / API key for 0% fee & watermarking endpoints',
+      '  ORPHESTRA_API_KEY   Optional Creator Pro / Sandbox / API key for lower escrow rates & watermarking endpoints',
       '  ORPHESTRA_MCP_URL   Override remote MCP endpoint (default: https://orphestra.io/api/orphestra/mcp)',
       '',
     ].join('\n')

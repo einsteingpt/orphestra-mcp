@@ -437,7 +437,7 @@ export async function mintPaywalledBounce(filePath, opts) {
 
   const authHeaders = opts.apiKey ? { Authorization: `Bearer ${opts.apiKey}` } : {};
 
-  // Step 1: Presign direct S3 upload (supports 65 MB Free / 250 MB Studio Pro & API)
+  // Step 1: Presign direct S3 upload (supports 65 MB Free / 250 MB Creator Pro & API)
   let s3UploadKey = null;
   const presignResp = await fetch(`${opts.apiBase}/v1/uploads/presign`, {
     method: 'POST',
@@ -858,7 +858,7 @@ Options:
   --price <usd>         Invoice amount in USD to unlock master WAV (default: 250; set 0 for tracked promo)
   --pass-fee            Pass processing fee to client checkout so you net 100% of your quote
   --email <addr>        Your studio email for play/payment alerts & optional Stripe bank payouts
-  --key <orph_pro_...>  Studio Pro / API key for 0% Orphestra fee & 250 MB 24-bit/96 kHz masters
+  --key <orph_pro_...>  Creator Pro / API key for 1.0% capped escrow fee & 250 MB 24-bit/96 kHz masters
   --copy-note           Copy full ready-to-send client SMS/email sentence instead of bare URL
   --json                Output machine-readable JSON receipt
 

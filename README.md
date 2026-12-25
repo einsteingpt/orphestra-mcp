@@ -9,7 +9,7 @@ Connect Claude, ChatGPT, Cursor, or Antigravity to handle the business side of r
 ## Try Asking Claude or ChatGPT Right After Connecting
 
 1. **Get paid before sending final WAVs:**
-   > *"My client owes me $350 for this mix — let them listen to a clean preview, lock the 24-bit WAV until they pay, and tell me if Studio Pro ($19/mo) saves me money vs. the 3% fee."*
+   > *"My client owes me $350 for this mix — let them listen to a clean preview, lock the 24-bit WAV until they pay, and tell me if Creator Pro ($29/mo + 1.0% cap $75) saves me money vs. the 4.0% Free fee."*
 2. **Fix split rounding & create signable paperwork:**
    > *"Three of us wrote a song (33.33% each). Fix the rounding to 100.00%, include 4 producer points for SoundExchange, and draft a signable split sheet."*
 3. **Pitch unreleased music safely:**
