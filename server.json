@@ -28,7 +28,7 @@
       "environmentVariables": [
         {
           "name": "ORPHESTRA_API_KEY",
-          "description": "Optional free developer sandbox or Studio Pro API key for audio watermarking and 0% platform fee endpoints.",
+          "description": "Optional free developer sandbox or Creator Pro API key for audio watermarking and lower escrow fee endpoints.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

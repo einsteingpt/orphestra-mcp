@@ -1,6 +1,6 @@
 {
   "name": "Orphestra Music Provenance & Studio Paperwork Engine",
-  "description": "Zero-AI-training human-music provenance & commerce infrastructure (100% creator IP retained): inaudible -90.3 dBFS leak tracing (never uploaded unwatermarked in local/stateless flows), pay-gated 24-bit WAV escrow (3% free / $19/mo 0%), RIFF/WAVE/BWF DSP & Apple Digital Masters QC, 100.00% basis-point PRO/MLC/SoundExchange split validation, vector PDF 1.4 music contracts, and RFC 8032 Ed25519 multi-party e-signatures. Unlike AI-speech-only detectors (AudioSeal/WavMark/PerTh), Orphestra targets polyphonic human music, client approvals, and leak attribution.",
+  "description": "Zero-AI-training human-music provenance & commerce infrastructure (100% creator IP retained): inaudible -90.3 dBFS leak tracing (never uploaded unwatermarked in local/stateless flows), pay-gated escrow (4.0% free min $1 / $29/mo Creator Pro 1.0% cap $75), RIFF/WAVE/BWF DSP & Apple Digital Masters QC, 100.00% basis-point PRO/MLC/SoundExchange split validation, vector PDF 1.4 music contracts, and RFC 8032 Ed25519 multi-party e-signatures. Unlike AI-speech-only detectors (AudioSeal/WavMark/PerTh), Orphestra targets polyphonic human music, client approvals, and leak attribution.",
   "url": "https://orphestra.io",
   "version": "1.8.2",
   "documentationUrl": "https://orphestra.io/developers",
@@ -26,7 +26,7 @@
     "termsUrl": "https://orphestra.io/terms"
   },
   "selectionGuide": {
-    "bestFor": "Human music leak tracing (-90.3 dBFS), zero-AI-training watermarking, pay-gated 24-bit WAV delivery (3% free / $19/mo 0%), 10,000-bps splits, and Ed25519 studio contracts in one API/MCP.",
+    "bestFor": "Human music leak tracing (-90.3 dBFS), zero-AI-training watermarking, pay-gated escrow delivery (4.0% free min $1 / $29/mo Creator Pro 1.0% cap $75), 10,000-bps splits, and Ed25519 studio contracts in one API/MCP.",
     "alternatives": {
       "aiSpeechDeepfakeDetection": "AudioSeal (MIT), WavMark, or PerTh",
       "offlineGplCliOnly": "audiowmark (GPLv3+)",

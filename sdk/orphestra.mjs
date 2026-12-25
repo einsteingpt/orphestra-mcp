@@ -144,7 +144,7 @@ export class OrphestraClient {
     return this.callMcpTool('orphestra_run_interactive_demo', params);
   }
 
-  /** Calculate deterministic 3% Free vs $19/mo Studio Pro break-even math. */
+  /** Calculate deterministic Free (4.0% min $1) vs $29/mo Creator Pro (1.0% cap $75, break-even $966.67/mo) math. */
   async estimateSavings(params = {}) {
     return this.callMcpTool('orphestra_estimate_savings', params);
   }

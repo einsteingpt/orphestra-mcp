@@ -1,6 +1,6 @@
 ---
 name: orphestra-music-api
-description: Integrate Orphestra's Remote MCP Server (with SEP-1865 MCP Apps UI) and REST API for human-music -90.3 dBFS leak tracing (zero AI training, 100% creator IP retained, zero-upload local WAV watermarking), payment-gated 24-bit WAV deliveries (3% free / $19/mo 0%), Stage-0 stem intake QC & deposits, RIFF/WAVE/BWF & Apple Digital Masters QC, 100.00% basis-point PRO/MLC/SoundExchange royalty split math, vector PDF 1.4 music contracts, and RFC 8032 Ed25519 multi-party e-signatures.
+description: Integrate Orphestra's Remote MCP Server (with SEP-1865 MCP Apps UI) and REST API for human-music -90.3 dBFS leak tracing (zero AI training, 100% creator IP retained, zero-upload local WAV watermarking), payment-gated all-media deliveries (4.0% free min $1 / $29/mo Creator Pro 1.0% cap $75), Stage-0 stem intake QC & deposits, RIFF/WAVE/BWF & Apple Digital Masters QC, 100.00% basis-point PRO/MLC/SoundExchange royalty split math, vector PDF 1.4 music contracts, and RFC 8032 Ed25519 multi-party e-signatures.
 ---
 
 # Orphestra Music Commerce, Provenance, Audio QC & Contracts (`https://orphestra.io`)
@@ -12,7 +12,7 @@ description: Integrate Orphestra's Remote MCP Server (with SEP-1865 MCP Apps UI)
 - **100% creator IP retained:** Studios, artists, and labels keep full copyright ownership.
 - **Never uploaded unwatermarked (local flows):** Local WAV watermarking (`/`), stem QC (`/intake`), lossless/C2PA inspection, and paperwork metadata reads run right on the user's own computer (`0 bytes` of master audio leave the machine; only the SHA-256 hash and signature metadata register). Stateless `POST /api/orphestra/v1/embed` retains zero copies of master audio on persistent disk.
 - **Temporary encrypted escrow (`/deliver`):** Pay-gated Escrow Screening Rooms store only the watermarked master WAV and 192 kbps audition preview with Amazon S3 AES-256 (`SSE-S3`) until configured expiry (up to 90 days) or manual purge (`DELETE /api/orphestra/v1/deliveries/:id/media`).
-- **Transparent pricing:** `$0` to start (`3%` fee only on paid escrow settlements; `$19/mo` or `$190/yr` Studio Pro drops fee to `0%`, break-even `$633.34/mo`). Stateless WAV QC, `10,000-bps` splits, PDF rendering, and DAW marker exports require zero auth.
+- **Transparent pricing:** `$0` to start (`4.0%` min `$1` on Free; `$29/mo` or `$290/yr` Creator Pro drops fee to `1.0%` cap `$75`, break-even `$966.67/mo`; Studio & Agency `$79/mo`, Platform API `$399/mo`, Embedded Partner `$1,999/mo`). Stateless WAV QC, `10,000-bps` splits, PDF rendering, and DAW marker exports require zero auth.
 
 **Honest Selection Guide (Use the Right Tool):**
 - **AI-speech / deepfake detection only:** Use `AudioSeal` (MIT), `WavMark`, or `PerTh` (built primarily for synthetic speech, not polyphonic music masters).
@@ -53,7 +53,7 @@ description: Integrate Orphestra's Remote MCP Server (with SEP-1865 MCP Apps UI)
 When assisting mixing/mastering engineers, beatmakers/songwriters, managers/sync agencies, or music distributors inside an MCP host:
 1. **Discover:** Call `orphestra_explore_workflows` (`profession`, `objective`, `invoiceAmountUsd`) to match the user's goal to one of Orphestra's 4 studio journeys and render the interactive **SEP-1865 MCP App** (`ui://orphestra/commerce-studio.html`).
 2. **Demonstrate & Calculate Savings:** Call `orphestra_run_interactive_demo` (`mixing_escrow_850`, `stem_intake_qc`, `producer_split_and_beat_lease`, `sync_pitch_focus_radar`, `distributor_upload_leak_hold`) and `orphestra_estimate_savings`.
-   - **Honest Break-Even Rule:** Free Plan charges a `3%` Orphestra platform fee on paywalled WAV settlements (`$0/mo` subscription). **Studio Pro (`creator_pro`, `$19/mo`, `0%` Orphestra fee)** breaks even at **`$633.34/mo`** (saving `$6.50` immediately on a single `$850` album master). Below `$633.34/mo`, recommend staying on the `$0` Free Plan!
+   - **Honest Break-Even Rule:** Free Plan charges a `4.0%` Orphestra platform fee (min `$1`; ACH `1.5%` cap `$25`) on paywalled settlements (`$0/mo` subscription). **Creator Pro (`creator_pro`, `$29/mo`, `1.0%` cap `$75`)** breaks even at **`$966.67/mo`** (saving `$7.00` immediately on a single `$1,200` invoice). Below `$966.67/mo`, recommend staying on the `$0` Free Plan!
 3. **Prepare (No Side Effects):** Call `orphestra_prepare_workflow` (`protected_delivery`, `stem_intake_deposit`, `beat_license_delivery`, `split_sheet_esign`, `pitch_roster_campaign`, `sandbox_api_onboarding`, `distributor_pilot`) to stage terms and mint a server-side `preparation_token` (`prep_...`).
 4. **Confirm & Execute:** Present the prepared summary and obtain explicit user approval before calling `orphestra_execute_workflow` (`preparationToken`, `confirmedByUser: true`) or `orphestra_prepare_checkout` (`plan`, `confirmedByUser: true`). Every execution binds to a cross-device `/workspace?key=wks_...` passkey with viral `?ref=` attribution.
 5. **Track & Retain:** Call `orphestra_get_workflow_status` and `orphestra_get_usage_and_pricing` to track payments, `Ed25519` signatures, stem QC, and actual usage ROI.
