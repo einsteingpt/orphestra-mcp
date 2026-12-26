@@ -1,18 +1,28 @@
 ---
 name: orphestra-music-api
-description: Integrate Orphestra's Remote MCP Server (with SEP-1865 MCP Apps UI) and REST API for human-music -90.3 dBFS leak tracing (zero AI training, 100% creator IP retained, zero-upload local WAV watermarking), payment-gated all-media deliveries (4.0% free min $1 / $29/mo Creator Pro 1.0% cap $75), Stage-0 stem intake QC & deposits, RIFF/WAVE/BWF & Apple Digital Masters QC, 100.00% basis-point PRO/MLC/SoundExchange royalty split math, vector PDF 1.4 music contracts, and RFC 8032 Ed25519 multi-party e-signatures.
+description: Integrate Orphestra's All-Media Quote-to-Cash, C2PA Provenance & Rights Rails Remote MCP Server (19 live tools; 17 in ?policy=openai; Glama A · 3.9/5.0; SEP-1865 MCP Apps UI) and REST API — live Music & Audio Wave-1 beachhead (zero AI training, 100% creator IP retained, Cloudflare R2 AES-256 zero-egress vaults 7/30/60/90/180d, -90.3 dBFS leak tracing, WAV/RF64/ADM BWF QC, .zip stem QC, 10,000-bps splits, Ed25519 e-sign) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media.
 ---
 
-# Orphestra Music Commerce, Provenance, Audio QC & Contracts (`https://orphestra.io`)
+# Orphestra — All-Media Quote-to-Cash, C2PA Provenance & Rights Rails (`https://orphestra.io`)
 
-## 0. Data Custody, Rights & When to Choose Orphestra vs. Alternatives
+## 0. Data Custody, Wave-1/Wave-2 Scope, Pricing & Alternatives
 
 **Verified Custody & Rights Guarantees:**
-- **Zero AI training:** Customer audio, stems, and contracts are never used to train generative AI models.
-- **100% creator IP retained:** Studios, artists, and labels keep full copyright ownership.
-- **Never uploaded unwatermarked (local flows):** Local WAV watermarking (`/`), stem QC (`/intake`), lossless/C2PA inspection, and paperwork metadata reads run right on the user's own computer (`0 bytes` of master audio leave the machine; only the SHA-256 hash and signature metadata register). Stateless `POST /api/orphestra/v1/embed` retains zero copies of master audio on persistent disk.
-- **Temporary encrypted escrow (`/deliver`):** Pay-gated Escrow Screening Rooms store only the watermarked master WAV and 192 kbps audition preview encrypted in Cloudflare R2 (AES-256 at rest, zero egress) until plan TTL expiry (7–180 days) or manual purge (`DELETE /api/orphestra/v1/deliveries/:id/media`).
-- **Transparent pricing:** `$0` to start (`4.0%` min `$1` on Free; `$29/mo` or `$290/yr` Creator Pro drops fee to `1.0%` cap `$75`, break-even `$966.67/mo`; Studio & Agency `$79/mo`, Platform API `$399/mo`, Embedded Partner `$1,999/mo`). Stateless WAV QC, `10,000-bps` splits, PDF rendering, and DAW marker exports require zero auth.
+- **Zero AI training:** Customer media, stems, and contracts are never used to train generative AI models.
+- **100% creator IP retained:** Studios, creators, agencies, and labels keep full copyright ownership.
+- **Never uploaded unwatermarked (local flows):** Local WAV watermarking (`/`), stem QC (`/intake`), lossless/C2PA inspection, and paperwork metadata reads run right on the user's computer (`0 bytes` of master audio leave the machine; only SHA-256 hash and signature metadata register). Stateless `POST /api/orphestra/v1/embed` retains zero copies on persistent disk.
+- **Encrypted temporary escrow (`/deliver`):** Pay-gated Escrow Screening Rooms store watermarked masters and 192 kbps audition previews encrypted in **Cloudflare R2 (AES-256 at rest, `$0` egress)** until plan TTL expiry (`7/30/60/90/180d` by tier) or manual purge (`DELETE /api/orphestra/v1/deliveries/:id/media`). Enterprise supports **BYO-S3/R2**.
+- **Honest Wave-1 / Wave-2 scope:** Deep DSP QC (BS.1770-4 LUFS, 4× dBTP, phase, ADM BWF) is live on **WAV/RF64/ADM BWF** today alongside `.zip` stem QC and **MP4/MOV/WebM/MKV container sniffing**. **Wave-2 (PR #10, in review)** adds MP4/WebM/ID3 header parsing + Premiere/DaVinci markers. **C2PA** is a heuristic metadata/box scan (not X.509/COSE signing); **720p video watermarking** is metadata-only (no pixel overlay).
+- **Monotonic v2 pricing (`$0` to start; zero `0%` escrow tiers; Stripe processing strictly passed to buyer):**
+  - Free `$0/mo`: `4.0%` card (min `$1`; ACH `1.5%` cap `$25`), `2 GB/7d` R2, `2` env, `50 MU`.
+  - Release QC Pack `$4.99` one-time (zero-KYC signed manifest export).
+  - Legacy Founding Studio `$19/mo` (`12-mo` lock, `$5K/mo` GMV cap): **`1.5%` card (min `$0.50`, cap `$75`; ACH `1.0%` cap `$15`; break-even `$760/mo` vs Free)**.
+  - Creator Pro `$29/mo` (`$290/yr`): `1.0%` card cap `$75` (ACH `0.8%` cap `$15`; break-even **`$966.67/mo`** vs Free, `$2,000/mo` vs Founding), `100 GB/60d` R2, `15` env, `500 MU`.
+  - Studio & Agency `$79/mo` (`$790/yr`): `3` seats (`+$25`/extra), `0.75%` card cap `$75` (ACH `0.6%` cap `$12`), `1 TB/180d` R2, `60` env, `5,000 MU`.
+  - Platform API `$399/mo` (`$3,990/yr`): `5,000 MU` (`$0.06/$0.025/$0.010` graduated MU overage; metered Stripe billing gated OFF until enabled), `0.50%` card cap `$100`, `2 TB/30d` R2, `250` env.
+  - Embedded Partner `$1,999/mo` (`$19,990/yr`): `35,000 MU`, `0.35%` uncapped GMV, `5 TB/90d` R2, `1,000` env.
+  - Enterprise: **`$8,500/mo` list (`$7,500/mo` floor)**, `250K MU`, `0.25%` uncapped GMV, `5,000` env, **BYO-S3/R2**.
+  Stateless media/WAV QC, `10,000-bps` splits, PDF rendering, and DAW marker exports require zero auth. **19 live MCP tools** (`17` in `?policy=openai`; Glama `A · 3.9/5.0`).
 
 **Honest Selection Guide (Use the Right Tool):**
 - **AI-speech / deepfake detection only:** Use `AudioSeal` (MIT), `WavMark`, or `PerTh` (built primarily for synthetic speech, not polyphonic music masters).
@@ -66,10 +76,10 @@ When assisting mixing/mastering engineers, beatmakers/songwriters, managers/sync
 `POST https://orphestra.io/api/orphestra/v1/splits/validate` (MCP: `orphestra_validate_royalty_splits`)
 - Eliminates IEEE-754 `33.33 + 33.33 + 33.33 = 99.99%` bugs using basis points (`10,000 bps`), computes ASCAP/BMI writer & publisher shares + The MLC mechanical claims, and converts gross producer master points (`4%`) into SoundExchange's 45% Featured Artist pool (`8.89%`).
 
-### B. Inspect WAV / BWF Technical Specs & Apple Digital Masters QC
-`POST https://orphestra.io/api/orphestra/v1/audio/inspect` (MCP: `orphestra_inspect_wav_specs`)
-- Accepts raw binary `Content-Type: audio/wav` (`--data-binary @master.wav`) or JSON `{ "wavBase64": "...", "filename": "master.wav" }`.
-- Returns sample rate, bit depth, PCM vs IEEE Float, peak/RMS dBFS, SHA-256, and `dspQc.appleDigitalMastersReady` (`24-bit+`, `>=44.1 kHz`, `<= -1.0 dBFS` headroom).
+### B. Inspect Media Containers, ZIP Stems & WAV / BWF Technical Specs
+MCP: **`orphestra_inspect_media`** (backwards-compatible deprecated alias: `orphestra_inspect_wav_specs`) · REST: `POST https://orphestra.io/api/orphestra/v1/audio/inspect`
+- Supports zero-upload `localDescriptor`, `headerBase64`/`tailBase64` slices (`<=1 MB` / `<=256 KB`), `s3UploadKey` (key validated; range-reader upcoming), SSRF-guarded HTTPS `url`, or `<=12 MB` base64.
+- Deep DSP QC (sample rate, bit depth, PCM vs IEEE Float, peak/RMS dBFS, BS.1770-4 LUFS, 4× dBTP, ADM BWF) runs on WAV/RF64; non-WAV returns honest `null` specs (never fabricated defaults). Heuristic C2PA hint scan only (not X.509/COSE signing).
 
 ### C. Render Any of the 6 Music Contracts as Vector ISO PDF 1.4
 `POST https://orphestra.io/api/orphestra/v1/envelopes/render-pdf` (MCP: `orphestra_render_music_pdf` / `orphestra_generate_release_packet`)

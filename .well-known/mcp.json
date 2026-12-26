@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.orphestra/music-engine",
-  "title": "Orphestra — Lock Unpaid Mixes, Split Sheets, Beat Licenses & Leak Tracing",
-  "description": "Zero-AI-training music infrastructure MCP server (18 tools, 100% creator IP retained): human-music -90.3 dBFS leak tracing (unwatermarked masters never uploaded in local/stateless flows), pay-gated escrow (4.0% free min $1 / $29/mo Creator Pro 1.0% cap $75), e-signed split sheets & beat licenses, listener focus tracking, and Spotify/Apple Music release readiness checks. Use AudioSeal/WavMark for AI-speech detection, audiowmark for GPL CLI, or Digimarc for broadcast DRM.",
+  "title": "Orphestra — All-Media Quote-to-Cash, C2PA Provenance & Rights Rails",
+  "description": "Zero-AI-training all-media infrastructure MCP server (19 tools; 17 in ?policy=openai; Glama A · 3.9/5.0; 100% creator IP retained). Audio & music Wave-1 beachhead live today (WAV/RF64/ADM BWF deep DSP QC, .zip stem QC, -90.3 dBFS leak tracing, pay-gated escrow, 10,000-bps splits, Ed25519 contracts) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media (MP4/MOV/WebM/MKV sniff live; Wave-2 PR #10 MP4/WebM/ID3 + Premiere/DaVinci markers in review; C2PA heuristic scan; 720p video WM metadata-only). Ladder: Free $0 (4.0% min $1), Legacy Founding Studio $19/mo (1.5% card cap $75 / ACH 1.0% cap $15), Creator Pro $29/mo (1.0% cap $75, break-even $966.67/mo), Studio & Agency $79/mo (3 seats, 0.75% cap $75), Platform API $399/mo (5K MU, 0.50% cap $100), Embedded Partner $1,999/mo (35K MU, 0.35% uncapped), Enterprise $8,500/mo list ($7,500/mo floor, 250K MU, 0.25% uncapped, BYO-S3/R2).",
   "version": "1.8.2",
   "websiteUrl": "https://orphestra.io/developers",
   "remotes": [
@@ -46,8 +46,25 @@
     "creatorCopyrightRetainedPct": 100,
     "localZeroUploadTools": true,
     "statelessEmbedDiskRetention": false,
-    "escrowRoomEncryption": "AES-256 (S3 SSE-S3)",
+    "escrowRoomEncryption": "Cloudflare R2 (AES-256 at rest, $0 egress)",
+    "escrowRoomRetentionTtlDays": [7, 30, 60, 90, 180],
+    "enterpriseByoStorage": "BYO-S3/R2",
     "manualPurgeSupported": true
+  },
+  "toolCount": {
+    "default": 19,
+    "openaiPolicy": 17,
+    "glamaScore": "A · 3.9/5.0"
+  },
+  "pricingLadder": {
+    "free": "$0/mo (4.0% card min $1; ACH 1.5% cap $25; 2 GB/7d R2; 2 env; 50 MU)",
+    "releaseQcPack": "$4.99 one-time (zero-KYC signed QC manifest export)",
+    "legacyFoundingStudio": "$19/mo (12-mo lock, $5K/mo GMV cap; 1.5% card min $0.50 cap $75; ACH 1.0% cap $15; break-even $760/mo vs Free)",
+    "creatorPro": "$29/mo or $290/yr (1.0% card cap $75; ACH 0.8% cap $15; break-even $966.67/mo vs Free, $2,000/mo vs Founding; 100 GB/60d R2; 15 env; 500 MU)",
+    "studioAgency": "$79/mo or $790/yr (3 seats + $25/extra; 0.75% card cap $75; ACH 0.6% cap $12; 1 TB/180d R2; 60 env; 5K MU)",
+    "platformApi": "$399/mo or $3,990/yr (5K MU; $0.06/$0.025/$0.010 MU overage; 0.50% card cap $100; 2 TB/30d R2; 250 env)",
+    "embeddedPartner": "$1,999/mo or $19,990/yr (35K MU; 0.35% uncapped GMV; 5 TB/90d R2; 1,000 env)",
+    "enterprise": "$8,500/mo list ($7,500/mo floor; 250K MU; 0.25% uncapped GMV; BYO-S3/R2; 5,000 env)"
   },
   "documentation": {
     "openapi": "https://orphestra.io/openapi.json",

@@ -71,7 +71,7 @@
                 "openai"
               ]
             },
-            "description": "Optional no-upsell compliance mode for OpenAI/ChatGPT Apps (16 tools)."
+            "description": "Optional no-upsell compliance mode for OpenAI/ChatGPT Apps (17 tools)."
           }
         ]
       },
