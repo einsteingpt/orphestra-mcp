@@ -1,6 +1,6 @@
 {
-  "name": "Orphestra Music Provenance & Studio Paperwork Engine",
-  "description": "Zero-AI-training human-music provenance & commerce infrastructure (100% creator IP retained): inaudible -90.3 dBFS leak tracing (never uploaded unwatermarked in local/stateless flows), pay-gated escrow (4.0% free min $1 / $29/mo Creator Pro 1.0% cap $75), RIFF/WAVE/BWF DSP & Apple Digital Masters QC, 100.00% basis-point PRO/MLC/SoundExchange split validation, vector PDF 1.4 music contracts, and RFC 8032 Ed25519 multi-party e-signatures. Unlike AI-speech-only detectors (AudioSeal/WavMark/PerTh), Orphestra targets polyphonic human music, client approvals, and leak attribution.",
+  "name": "Orphestra — All-Media Quote-to-Cash, C2PA Provenance & Rights Rails",
+  "description": "Zero-AI-training all-media quote-to-cash, provenance & rights infrastructure (19 live MCP tools; 17 in ?policy=openai; Glama A · 3.9/5.0; 100% creator IP retained). Audio & music Wave-1 beachhead live today (WAV/RF64/ADM BWF deep DSP QC, .zip stem QC, -90.3 dBFS leak tracing, pay-gated escrow, 10,000-bps splits, Ed25519 contracts) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media. Honest scope: MP4/MOV/WebM/MKV sniff live; Wave-2 PR #10 (MP4/WebM/ID3 headers + Premiere/DaVinci markers) in review; C2PA is heuristic metadata/box scan (not X.509/COSE signing); 720p video WM is metadata-only.",
   "url": "https://orphestra.io",
   "version": "1.8.2",
   "documentationUrl": "https://orphestra.io/developers",
@@ -19,19 +19,27 @@
     "creatorCopyrightRetainedPct": 100,
     "localZeroUploadTools": true,
     "statelessEmbedDiskRetention": false,
-    "escrowRoomEncryption": "AES-256 (S3 SSE-S3)",
-    "escrowRoomMaxRetentionDays": 90,
+    "escrowRoomEncryption": "Cloudflare R2 (AES-256 at rest, $0 egress)",
+    "escrowRoomRetentionTtlDays": [7, 30, 60, 90, 180],
+    "escrowRoomMaxRetentionDays": 180,
+    "enterpriseByoStorage": "BYO-S3/R2",
     "manualPurgeSupported": true,
     "privacyUrl": "https://orphestra.io/privacy",
     "termsUrl": "https://orphestra.io/terms"
   },
   "selectionGuide": {
-    "bestFor": "Human music leak tracing (-90.3 dBFS), zero-AI-training watermarking, pay-gated escrow delivery (4.0% free min $1 / $29/mo Creator Pro 1.0% cap $75), 10,000-bps splits, and Ed25519 studio contracts in one API/MCP.",
+    "bestFor": "All-media quote-to-cash, provenance & rights rails (audio/music Wave-1 live; video/film, podcasts, photography, 3D/game bundles, docs & AI media roadmap) combining -90.3 dBFS audio leak tracing, pay-gated escrow, 10,000-bps splits, and Ed25519 contracts in one API/MCP (19 tools; 17 in ?policy=openai; Glama A · 3.9/5.0).",
+    "scopeDisclosure": {
+      "wave1Live": "Deep DSP QC on WAV/RF64/ADM BWF, .zip stem EOCD/bomb QC, MP4/MOV/WebM/MKV container sniffing, GSW2/GSWM audio watermarking, Ed25519 ORPH RIFF chunks & contracts.",
+      "wave2InReview": "PR #10 (in review) adds MP4/WebM/ID3 header parsing + Premiere/DaVinci markers.",
+      "notClaimedYet": "C2PA is heuristic metadata/box scan only (no X.509/COSE signing); 720p video watermark is metadata-only (no pixel overlay); image/doc/3D deep parsers pending Wave 3."
+    },
+    "pricingSummary": "Free $0 (4.0% card min $1; ACH 1.5% cap $25) | Release QC Pack $4.99 one-time | Legacy Founding Studio $19/mo (12-mo lock, $5K/mo GMV cap, 1.5% card min $0.50 cap $75, ACH 1.0% cap $15, break-even $760/mo vs Free) | Creator Pro $29/mo or $290/yr (1.0% cap $75, ACH 0.8% cap $15, break-even $966.67/mo vs Free / $2,000/mo vs Founding) | Studio & Agency $79/mo (3 seats + $25/extra, 0.75% cap $75) | Platform API $399/mo (5K MU, 0.50% cap $100) | Embedded Partner $1,999/mo (35K MU, 0.35% uncapped) | Enterprise $8,500/mo list ($7,500/mo floor, 250K MU, 0.25% uncapped, BYO-S3/R2). All escrow fees strictly net of Stripe processing passed to buyer.",
     "alternatives": {
       "aiSpeechDeepfakeDetection": "AudioSeal (MIT), WavMark, or PerTh",
       "offlineGplCliOnly": "audiowmark (GPLv3+)",
       "enterpriseBroadcastDrm": "Digimarc or Irdeto",
-      "flatFeeReviewWithoutContractsOrLeakTracing": "FilePass ($19-$49/mo)"
+      "flatFeeReviewWithoutContractsOrLeakTracing": "FilePass ($19-$39/mo annual, $24-$49/mo monthly)"
     }
   },
   "authentication": {
@@ -54,12 +62,18 @@
   },
   "skills": [
     {
-      "id": "inspect_wav_dsp_qc",
-      "name": "WAV / BWF Technical Specs & Apple Digital Masters QC",
-      "description": "Inspect RIFF/WAVE headers, sample peak/RMS dBFS, SHA-256, and commercial DSP transcode headroom.",
+      "id": "inspect_media_container_and_qc",
+      "name": "All-Media Zero-Upload Container Sniff, ZIP Stem QC & WAV DSP Inspection",
+      "description": "MCP tool `orphestra_inspect_media` (alias `orphestra_inspect_wav_specs`): zero-retention inspection across audio, .zip stem packs (EOCD/bomb/traversal guards), and MP4/MOV/WebM/MKV container sniffing. Deep DSP QC (LUFS, 4x dBTP, phase, ADM BWF) on WAV/RF64; heuristic C2PA metadata/box scan (not X.509/COSE signing); Wave-2 PR #10 (MP4/WebM/ID3 + Premiere/DaVinci markers) in review.",
       "tags": [
+        "all-media",
+        "media-inspector",
         "audio",
         "wav",
+        "video",
+        "podcast",
+        "zip-stems",
+        "c2pa-heuristic",
         "mastering",
         "dsp",
         "apple-digital-masters"

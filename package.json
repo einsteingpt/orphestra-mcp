@@ -2,7 +2,7 @@
   "name": "orphestra-mcp",
   "version": "1.8.2",
   "private": true,
-  "description": "Metadata & documentation mirror for the official Orphestra Model Context Protocol (MCP) server (18 tools + SEP-1865 MCP App UI): payment-gated 24-bit WAV deliveries, Stage-0 stem intake QC, BS.1770-4/4x dBTP/ADM & C2PA WAV QC, 100.00% basis-point royalty split & SoundExchange LOD math, DDEX ERN 4.3 exports, vector PDF 1.4 music contracts, RFC 8032 Ed25519 multi-party e-signatures, and invisible audio watermarking.",
+  "description": "Metadata & documentation mirror for the official Orphestra All-Media v2 Model Context Protocol (MCP) server (19 tools; 17 OpenAI-filtered + SEP-1865 MCP App UI): payment-gated delivery & escrow (no 0% fee tiers), Stage-0 QC, BS.1770-4/4x dBTP/ADM & heuristic C2PA inspection, 100.00% basis-point royalty split & SoundExchange LOD math, DDEX ERN 4.3 exports, vector PDF 1.4 contracts, RFC 8032 Ed25519 multi-party e-signatures, and invisible audio watermarking.",
   "mcpName": "io.orphestra/music-engine",
   "type": "module",
   "license": "MIT",
