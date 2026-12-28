@@ -1,6 +1,6 @@
 ---
 name: orphestra-music-api
-description: Integrate Orphestra's All-Media Quote-to-Cash, C2PA Provenance & Rights Rails Remote MCP Server (19 live tools; 17 in ?policy=openai; Glama A · 3.9/5.0; SEP-1865 MCP Apps UI) and REST API — live Music & Audio Wave-1 beachhead (zero AI training, 100% creator IP retained, Cloudflare R2 AES-256 zero-egress vaults 7/30/60/90/180d, -90.3 dBFS leak tracing, WAV/RF64/ADM BWF QC, .zip stem QC, 10,000-bps splits, Ed25519 e-sign) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media.
+description: Integrate Orphestra's All-Media Quote-to-Cash, C2PA Provenance & Rights Rails Remote MCP Server (20 live tools; 18 in ?policy=openai; Glama A · 3.9/5.0; SEP-1865 MCP Apps UI) and REST API — live Music & Audio Wave-1 beachhead (zero AI training, 100% creator IP retained, Cloudflare R2 AES-256 zero-egress vaults 7/30/60/90/180d, -90.3 dBFS leak tracing, WAV/RF64/ADM BWF QC, .zip stem QC, two-reference album mastering projects, unified payout-quote engine, 10,000-bps splits, Ed25519 e-sign) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media.
 ---
 
 # Orphestra — All-Media Quote-to-Cash, C2PA Provenance & Rights Rails (`https://orphestra.io`)
@@ -22,7 +22,7 @@ description: Integrate Orphestra's All-Media Quote-to-Cash, C2PA Provenance & Ri
   - Platform API `$399/mo` (`$3,990/yr`): `5,000 MU` (`$0.06/$0.025/$0.010` graduated MU overage; metered Stripe billing gated OFF until enabled), `0.50%` card cap `$100`, `2 TB/30d` R2, `250` env.
   - Embedded Partner `$1,999/mo` (`$19,990/yr`): `35,000 MU`, `0.35%` uncapped GMV, `5 TB/90d` R2, `1,000` env.
   - Enterprise: **`$8,500/mo` list (`$7,500/mo` floor)**, `250K MU`, `0.25%` uncapped GMV, `5,000` env, **BYO-S3/R2**.
-  Stateless media/WAV QC, `10,000-bps` splits, PDF rendering, and DAW marker exports require zero auth. **19 live MCP tools** (`17` in `?policy=openai`; Glama `A · 3.9/5.0`).
+  Stateless media/WAV QC, `10,000-bps` splits, payout quotes, PDF rendering, and DAW marker exports require zero auth. **20 live MCP tools** (`18` in `?policy=openai`; Glama `A · 3.9/5.0`).
 
 **Honest Selection Guide (Use the Right Tool):**
 - **AI-speech / deepfake detection only:** Use `AudioSeal` (MIT), `WavMark`, or `PerTh` (built primarily for synthetic speech, not polyphonic music masters).
@@ -66,7 +66,7 @@ When assisting mixing/mastering engineers, beatmakers/songwriters, managers/sync
    - **Honest Break-Even Rule:** Free Plan charges a `4.0%` Orphestra platform fee (min `$1`; ACH `1.5%` cap `$25`) on paywalled settlements (`$0/mo` subscription). **Creator Pro (`creator_pro`, `$29/mo`, `1.0%` cap `$75`)** breaks even at **`$966.67/mo`** (saving `$7.00` immediately on a single `$1,200` invoice). Below `$966.67/mo`, recommend staying on the `$0` Free Plan!
 3. **Prepare (No Side Effects):** Call `orphestra_prepare_workflow` (`protected_delivery`, `stem_intake_deposit`, `beat_license_delivery`, `split_sheet_esign`, `pitch_roster_campaign`, `sandbox_api_onboarding`, `distributor_pilot`) to stage terms and mint a server-side `preparation_token` (`prep_...`).
 4. **Confirm & Execute:** Present the prepared summary and obtain explicit user approval before calling `orphestra_execute_workflow` (`preparationToken`, `confirmedByUser: true`) or `orphestra_prepare_checkout` (`plan`, `confirmedByUser: true`). Every execution binds to a cross-device `/workspace?key=wks_...` passkey with viral `?ref=` attribution.
-5. **Track & Retain:** Call `orphestra_get_workflow_status` and `orphestra_get_usage_and_pricing` to track payments, `Ed25519` signatures, stem QC, and actual usage ROI.
+5. **Track & Retain:** Call `orphestra_get_workflow_status`, `orphestra_get_project_status` (*"What's holding up this album?"*), and `orphestra_get_usage_and_pricing` to track payments, album blockers, `Ed25519` signatures, stem QC, and actual usage ROI.
 
 ---
 

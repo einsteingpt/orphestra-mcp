@@ -180,3 +180,25 @@ curl -fsSL -X POST https://orphestra.io/api/orphestra/v1/rooms/markers/export \
 - Supported triggers: QuickBooks Online, HoneyBook, Dubsado, Xero via Zapier, Make.com, or n8n.
 - Auth (fail-closed, one required): `X-Orphestra-Manage-Token`, owning `Authorization: Bearer wks_...`, or `X-Orphestra-Webhook-Secret`.
 - Body: `{ "provider": "quickbooks", "invoice_id": "QB-1042", "deal_id": "deal_...", "intake_id": "intk_...", "room_id": "deliv_...", "amount_paid_usd": 450 }`.
+
+---
+
+## 6. Server-Authoritative Payout Quote API (`2026-12-27.v1`)
+`GET /api/orphestra/v1/payout-quote?price=350&planId=free&passFee=1` or `POST /api/orphestra/v1/payout-quote`
+- Single integer-minor-unit quote engine shared across `/tools/stripe-fee-calculator-for-studios`, `/deliver`, `/quote`, CPQ, Stripe Connect, REST, and MCP.
+- Body / query params: `baseAmountCents` (or `baseAmountUsd`/`price`), `creditCents`, `adjustmentCents`, `planId`, `rail` (`card` | `ach`), `currency`, `passProcessingFeeToBuyer` (`passFee=1`), `processingPassThroughEligibility` (`eligible` | `ineligible` | `unknown`), `requireConfirmedEligibility`, `buyerJurisdiction`, `cardFunding`, `partnerFeeBps`, `cumulativePriorPlatformFeeCents`, `legacyFoundingActive`, `monthlyGmvCents`, `connectChargeType` (`destination` | `separate_charges_and_transfers`).
+- Returns exact `buyerTotalCents`, `platformFeeCents`, `processingGrossUpCents`, `estimatedProcessingFeeCents`, `estimatedStudioProceedsCents`, `applicationFeeAmountCents` (Destination Charge sum = platform + processing recovery), and `calcVersion` (`"2026-12-27.v1"`). Estimated proceeds are never presented as guaranteed payouts.
+
+---
+
+## 7. Studio Projects & Configurable Album Mastering Workflow (`/projects`)
+- `GET /api/orphestra/v1/projects/templates` — returns `album_mastering_two_ref`, `simple_delivery`, and `deposit_first_intake` templates + deliverable format labels.
+- `GET /api/orphestra/v1/projects/demo-fixture` — isolated fictional 4-track EP (`$700` base, simulated only; zero real sends or persisted records).
+- `POST /api/orphestra/v1/projects` — creates a draft project (before bank onboarding is permitted) and returns project-scoped `manageToken` + `roleTokens`.
+- `GET /api/orphestra/v1/projects/{projectId}` — role-scoped project timeline (`X-Orphestra-Role-Token` or `X-Orphestra-Manage-Token`): next action, responsible person, amount due/collected, and plain-language lock reasons.
+- `GET /api/orphestra/v1/projects/{projectId}/tracks/{trackId}/access?purpose=stream|download|archive` — server-enforced track access check.
+- Actions (`POST /api/orphestra/v1/projects/{projectId}/{action}`): `quote/confirm`, `quote/accept`, `intake` (`POST`/`PATCH`), `files/incoming`, `qc/check`, `qc/override`, `references/select`, `references/share`, `references/revise`, `references/approve`, `tracks/version`, `tracks/reorder`, `comments`, `exit-no-cost`, `remaining/complete`, `collection/revise`, `collection/waive`, `change-order/propose`, `change-order/accept`, `album/approve`, `exports`, `qc/decision`, `release`, `formats/request`, `clone-settings`.
+- Invoices:
+  - `POST /api/orphestra/v1/projects/{projectId}/invoices/{invoiceId}/checkout` — creates Stripe Checkout session (requires completed payout onboarding outside demo mode).
+  - `POST /api/orphestra/v1/projects/{projectId}/invoices/{invoiceId}/verify-external` — manager-only verification of external payments (distinct from Stripe GMV & Orphestra revenue; blocks customer self-certification).
+- MCP parity (`20` live tools; `18` in `?policy=openai`): `orphestra_get_project_status` (*"What's holding up this album?"*), `orphestra_get_workflow_status`, and `album_mastering_project` / `project_action` in `orphestra_prepare_workflow` & `orphestra_execute_workflow` (requires authenticated `confirmedByUser: true` + `roleToken`).

@@ -1,6 +1,6 @@
 {
   "name": "Orphestra — All-Media Quote-to-Cash, C2PA Provenance & Rights Rails",
-  "description": "Zero-AI-training all-media quote-to-cash, provenance & rights infrastructure (19 live MCP tools; 17 in ?policy=openai; Glama A · 3.9/5.0; 100% creator IP retained). Audio & music Wave-1 beachhead live today (WAV/RF64/ADM BWF deep DSP QC, .zip stem QC, -90.3 dBFS leak tracing, pay-gated escrow, 10,000-bps splits, Ed25519 contracts) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media. Honest scope: MP4/MOV/WebM/MKV sniff live; Wave-2 PR #10 (MP4/WebM/ID3 headers + Premiere/DaVinci markers) in review; C2PA is heuristic metadata/box scan (not X.509/COSE signing); 720p video WM is metadata-only.",
+  "description": "Zero-AI-training all-media quote-to-cash, provenance & rights infrastructure (20 live MCP tools; 18 in ?policy=openai; Glama A · 3.9/5.0; 100% creator IP retained). Audio & music Wave-1 beachhead live today (WAV/RF64/ADM BWF deep DSP QC, .zip stem QC, -90.3 dBFS leak tracing, two-reference album mastering projects, unified payout quotes, pay-gated escrow, 10,000-bps splits, Ed25519 contracts) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media. Honest scope: MP4/MOV/WebM/MKV sniff live; C2PA is heuristic metadata/box scan (not X.509/COSE signing); 720p video WM is metadata-only.",
   "url": "https://orphestra.io",
   "version": "1.8.2",
   "documentationUrl": "https://orphestra.io/developers",
@@ -28,7 +28,7 @@
     "termsUrl": "https://orphestra.io/terms"
   },
   "selectionGuide": {
-    "bestFor": "All-media quote-to-cash, provenance & rights rails (audio/music Wave-1 live; video/film, podcasts, photography, 3D/game bundles, docs & AI media roadmap) combining -90.3 dBFS audio leak tracing, pay-gated escrow, 10,000-bps splits, and Ed25519 contracts in one API/MCP (19 tools; 17 in ?policy=openai; Glama A · 3.9/5.0).",
+    "bestFor": "All-media quote-to-cash, provenance & rights rails (audio/music Wave-1 live; video/film, podcasts, photography, 3D/game bundles, docs & AI media roadmap) combining -90.3 dBFS audio leak tracing, two-reference album mastering workflows, unified payout quotes, pay-gated escrow, 10,000-bps splits, and Ed25519 contracts in one API/MCP (20 tools; 18 in ?policy=openai; Glama A · 3.9/5.0).",
     "scopeDisclosure": {
       "wave1Live": "Deep DSP QC on WAV/RF64/ADM BWF, .zip stem EOCD/bomb QC, MP4/MOV/WebM/MKV container sniffing, GSW2/GSWM audio watermarking, Ed25519 ORPH RIFF chunks & contracts.",
       "wave2InReview": "PR #10 (in review) adds MP4/WebM/ID3 header parsing + Premiere/DaVinci markers.",
