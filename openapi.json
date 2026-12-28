@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Orphestra Music Quote-to-Cash, Audio Provenance, WAV QC, Split Math, Contracts & MCP API",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "summary": "Invisible audio watermarking (-90.3 dBFS / DSSS mid-band), private listening & escrow rooms, and automated Vector PDF 1.4 studio contracts with RFC 8032 Ed25519 e-signature seals.",
-    "description": "Automate per-recipient audio watermarking, upload-queue leak detection, paywalled WAV delivery rooms, and multi-party music industry paperwork (Paid Commercial Invoices & 17 U.S.C. \u00a7\u00a7 101/204(a) Master Releases, Beat License Proof-of-Rights PDFs, Studio Deal Memos, P&E Wing / GMS One-Stop WAV Technical Spec Sheets, 100% Songwriter Split Sheets + SoundExchange LODs, and \u00a7 512(c)(3) DMCA Packets).",
+    "description": "Automate per-recipient audio watermarking, upload-queue leak detection, paywalled WAV delivery rooms, and multi-party music industry paperwork (Paid Commercial Invoices & 17 U.S.C. §§ 101/204(a) Master Releases, Beat License Proof-of-Rights PDFs, Studio Deal Memos, P&E Wing / GMS One-Stop WAV Technical Spec Sheets, 100% Songwriter Split Sheets + SoundExchange LODs, and § 512(c)(3) DMCA Packets).",
     "contact": {
       "name": "Orphestra Engineering",
       "url": "https://orphestra.io/developers",
@@ -54,7 +54,7 @@
     "/mcp": {
       "get": {
         "operationId": "getMcpServerMetadata",
-        "summary": "Discover Orphestra Remote Streamable-HTTP MCP Server, 18 Music Commerce & Execution Tools, and SEP-1865 MCP App UI",
+        "summary": "Discover Orphestra Remote Streamable-HTTP MCP Server, 20 Music Commerce & Studio Project Tools, and SEP-1865 MCP App UI",
         "responses": {
           "200": {
             "description": "MCP server discovery metadata, tool catalog, and 1-line install commands"
@@ -71,7 +71,7 @@
                 "openai"
               ]
             },
-            "description": "Optional no-upsell compliance mode for OpenAI/ChatGPT Apps (17 tools)."
+            "description": "Optional no-upsell compliance mode for OpenAI/ChatGPT Apps (18 tools)."
           }
         ]
       },
@@ -125,7 +125,8 @@
               "enum": [
                 "openai"
               ]
-            }
+            },
+            "description": "Optional no-upsell compliance mode for OpenAI/ChatGPT Apps (18 tools)."
           },
           {
             "name": "Mcp-Session-Id",
@@ -660,7 +661,7 @@
     "/v1/envelopes/{envelopeId}/sign": {
       "post": {
         "operationId": "signAgreementEnvelope",
-        "summary": "Execute a counterparty signature slot (15 U.S.C. \u00a7 7001 E-SIGN) and mint Ed25519 seal on completion",
+        "summary": "Execute a counterparty signature slot (15 U.S.C. § 7001 E-SIGN) and mint Ed25519 seal on completion",
         "parameters": [
           {
             "name": "envelopeId",
@@ -1007,7 +1008,7 @@
             "description": "Settlement recorded on deal/intake/room and escrow transparency ledger"
           },
           "403": {
-            "description": "Unauthorized \u2014 requires X-Orphestra-Manage-Token, owning workspace Bearer key, or X-Orphestra-Webhook-Secret"
+            "description": "Unauthorized — requires X-Orphestra-Manage-Token, owning workspace Bearer key, or X-Orphestra-Webhook-Secret"
           },
           "404": {
             "description": "Target deal/intake/room not found"
@@ -1018,7 +1019,7 @@
     "/v1/rooms/markers/parse-and-export": {
       "post": {
         "operationId": "parseRawMixNotesToDawMarkers",
-        "summary": "Parse raw iMessage, WhatsApp, email, or Slack mix feedback into structured JSON markers or downloadable MIDI (.mid), REAPER CSV (.csv), or Pro Tools TXT (.txt)",
+        "summary": "Parse raw iMessage, WhatsApp, email, or Slack notes into structured JSON markers or downloadable MIDI (.mid), REAPER CSV (.csv), Pro Tools TXT (.txt), Premiere Pro CSV (.csv), or DaVinci Resolve EDL (.edl)",
         "requestBody": {
           "required": true,
           "content": {
@@ -1038,7 +1039,9 @@
                       "json",
                       "reaper_csv",
                       "protools_txt",
-                      "midi"
+                      "midi",
+                      "premiere_csv",
+                      "davinci_edl"
                     ],
                     "default": "json"
                   },
@@ -1083,7 +1086,7 @@
     "/v1/rooms/markers/export": {
       "post": {
         "operationId": "exportDawTimelineMarkers",
-        "summary": "Convert timestamped client mix notes into downloadable REAPER CSV, Avid Pro Tools Session Info TXT, or binary SMF Type 0 MIDI markers (.mid)",
+        "summary": "Convert timestamped client notes into downloadable REAPER CSV, Avid Pro Tools Session Info TXT, binary SMF Type 0 MIDI (.mid), Premiere Pro CSV, or DaVinci Resolve EDL (.edl)",
         "requestBody": {
           "required": true,
           "content": {
@@ -1099,7 +1102,9 @@
                     "enum": [
                       "reaper_csv",
                       "protools_txt",
-                      "midi"
+                      "midi",
+                      "premiere_csv",
+                      "davinci_edl"
                     ]
                   },
                   "trackTitle": {
@@ -1161,7 +1166,7 @@
     "/v1/rooms/{roomId}/markers": {
       "get": {
         "operationId": "getRoomDawMarkers",
-        "summary": "Fetch stored client mix notes for a room as JSON or downloadable REAPER CSV, Pro Tools TXT, or binary MIDI marker file",
+        "summary": "Fetch stored client notes for a room as JSON or downloadable REAPER CSV, Pro Tools TXT, binary MIDI, Premiere Pro CSV, or DaVinci Resolve EDL marker file",
         "parameters": [
           {
             "name": "roomId",
@@ -1181,7 +1186,9 @@
                 "json",
                 "reaper_csv",
                 "protools_txt",
-                "midi"
+                "midi",
+                "premiere_csv",
+                "davinci_edl"
               ],
               "default": "json"
             }
@@ -1211,6 +1218,77 @@
           },
           "404": {
             "description": "Room not found in registry"
+          }
+        }
+      }
+    },
+    "/v1/provenance/anchor-hash": {
+      "post": {
+        "operationId": "anchorZeroUploadHashProof",
+        "summary": "Anchor a zero-upload SHA-256 hash proof (and optional compact Sonic DNA descriptor) with Ed25519 seal and transparency log entry",
+        "description": "Strictly zero-upload: rejects any raw audio/video/base64 media fields. Returns an Ed25519-signed orphestra.hash_proof.v1 receipt and transparency Merkle inclusion proof (externalAnchorStatus: queued_merkle_batch). Not U.S. Copyright Office registration.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "fileSha256"
+                ],
+                "properties": {
+                  "fileSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "pcmSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "containerFormat": {
+                    "type": "string",
+                    "enum": [
+                      "wav",
+                      "flac",
+                      "aiff",
+                      "mp3",
+                      "m4a",
+                      "aac",
+                      "ogg",
+                      "opus",
+                      "webm",
+                      "mp4",
+                      "mov",
+                      "zip",
+                      "other"
+                    ]
+                  },
+                  "trackLabel": {
+                    "type": "string"
+                  },
+                  "creatorLabel": {
+                    "type": "string"
+                  },
+                  "durationSec": {
+                    "type": "number"
+                  },
+                  "sonicDna": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Ed25519-signed zero-upload hash proof receipt and transparency log proof"
+          },
+          "400": {
+            "description": "Invalid SHA-256 digest or disallowed raw media payload"
+          },
+          "429": {
+            "description": "Rate limit reached (20/hr/IP)"
           }
         }
       }
@@ -1540,6 +1618,503 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v1/payout-quote": {
+      "get": {
+        "operationId": "getPayoutQuote",
+        "summary": "Compute server-authoritative versioned payout quote (integer minor units, 2026-12-27.v1)",
+        "parameters": [
+          {
+            "name": "price",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            },
+            "description": "Base quote amount in USD (or supply baseAmountCents)."
+          },
+          {
+            "name": "baseAmountCents",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "planId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "free"
+            }
+          },
+          {
+            "name": "rail",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "card",
+                "ach"
+              ],
+              "default": "card"
+            }
+          },
+          {
+            "name": "passFee",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "buyerJurisdiction",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cardFunding",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connectChargeType",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "destination",
+                "separate_charges_and_transfers"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Itemized quote breakdown with calcVersion, buyerTotalCents, platformFeeCents, applicationFeeAmountCents, and estimatedStudioProceedsCents"
+          }
+        }
+      },
+      "post": {
+        "operationId": "computePayoutQuote",
+        "summary": "Compute server-authoritative versioned payout quote with credits, adjustments, and eligibility guards",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "baseAmountCents": {
+                    "type": "integer"
+                  },
+                  "baseAmountUsd": {
+                    "type": "number"
+                  },
+                  "creditCents": {
+                    "type": "integer",
+                    "default": 0
+                  },
+                  "adjustmentCents": {
+                    "type": "integer",
+                    "default": 0
+                  },
+                  "planId": {
+                    "type": "string",
+                    "default": "free"
+                  },
+                  "rail": {
+                    "type": "string",
+                    "enum": [
+                      "card",
+                      "ach"
+                    ],
+                    "default": "card"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "default": "USD"
+                  },
+                  "passProcessingFeeToBuyer": {
+                    "type": "boolean"
+                  },
+                  "processingPassThroughEligibility": {
+                    "type": "string",
+                    "enum": [
+                      "eligible",
+                      "ineligible",
+                      "unknown",
+                      "estimate_eligible"
+                    ]
+                  },
+                  "requireConfirmedEligibility": {
+                    "type": "boolean"
+                  },
+                  "buyerJurisdiction": {
+                    "type": "string"
+                  },
+                  "cardFunding": {
+                    "type": "string"
+                  },
+                  "partnerFeeBps": {
+                    "type": "integer"
+                  },
+                  "cumulativePriorPlatformFeeCents": {
+                    "type": "integer"
+                  },
+                  "legacyFoundingActive": {
+                    "type": "boolean"
+                  },
+                  "monthlyGmvCents": {
+                    "type": "integer"
+                  },
+                  "connectChargeType": {
+                    "type": "string",
+                    "enum": [
+                      "destination",
+                      "separate_charges_and_transfers"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Itemized versioned payout quote"
+          },
+          "400": {
+            "description": "Invalid quote input or eligibility violation"
+          }
+        }
+      }
+    },
+    "/v1/projects/templates": {
+      "get": {
+        "operationId": "listStudioProjectTemplates",
+        "summary": "List configurable studio project workflow templates and deliverable format labels",
+        "responses": {
+          "200": {
+            "description": "Available templates (album_mastering_two_ref, simple_delivery, deposit_first_intake) and format labels"
+          }
+        }
+      }
+    },
+    "/v1/projects/demo-fixture": {
+      "get": {
+        "operationId": "getStudioProjectDemoFixture",
+        "summary": "Fetch isolated fictional 4-track EP demo fixture ($700 base, zero persisted state or real charges)",
+        "responses": {
+          "200": {
+            "description": "Simulated demo project view"
+          }
+        }
+      }
+    },
+    "/v1/projects": {
+      "post": {
+        "operationId": "createStudioProject",
+        "summary": "Create a configurable studio project draft (allowed prior to bank onboarding)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "projectTitle": {
+                    "type": "string"
+                  },
+                  "templateId": {
+                    "type": "string"
+                  },
+                  "songCount": {
+                    "type": "integer"
+                  },
+                  "tracks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "planId": {
+                    "type": "string"
+                  },
+                  "rail": {
+                    "type": "string"
+                  },
+                  "passProcessingFeeToBuyer": {
+                    "type": "boolean"
+                  },
+                  "rushRequested": {
+                    "type": "boolean"
+                  },
+                  "optionalFormats": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "roles": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created studio project, manageToken, and role-scoped roleTokens"
+          }
+        }
+      }
+    },
+    "/v1/projects/{projectId}": {
+      "get": {
+        "operationId": "getStudioProjectStatus",
+        "summary": "Read role-scoped studio project timeline, next action, due/collected totals, and plain-language lock reasons",
+        "security": [
+          {
+            "manageToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Role-scoped project view"
+          },
+          "401": {
+            "description": "Valid role or manage token required"
+          },
+          "404": {
+            "description": "Project not found"
+          }
+        }
+      }
+    },
+    "/v1/projects/{projectId}/tracks/{trackId}/access": {
+      "get": {
+        "operationId": "checkStudioProjectTrackAccess",
+        "summary": "Verify server-enforced track access (stream, download, archive) for the authenticated project role",
+        "security": [
+          {
+            "manageToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trackId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "purpose",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "stream",
+                "download",
+                "archive"
+              ],
+              "default": "stream"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Access granted"
+          },
+          "403": {
+            "description": "Locked or role denied"
+          }
+        }
+      }
+    },
+    "/v1/projects/{projectId}/{action}": {
+      "post": {
+        "operationId": "runStudioProjectAction",
+        "summary": "Execute a server-validated project workflow transition (quote/confirm, quote/accept, intake, files/incoming, qc/check, qc/override, references/select, references/share, references/revise, references/approve, tracks/version, tracks/reorder, comments, exit-no-cost, remaining/complete, collection/revise, collection/waive, change-order/propose, change-order/accept, album/approve, exports, qc/decision, release, formats/request, clone-settings)",
+        "security": [
+          {
+            "manageToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated role-scoped project state"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Role forbidden"
+          },
+          "409": {
+            "description": "Gate or lock active"
+          }
+        }
+      }
+    },
+    "/v1/projects/{projectId}/invoices/{invoiceId}/checkout": {
+      "post": {
+        "operationId": "createStudioProjectInvoiceCheckout",
+        "summary": "Create a Stripe Checkout session for a project invoice (requires completed payout onboarding outside demo mode)",
+        "security": [
+          {
+            "manageToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invoiceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Checkout session details"
+          },
+          "409": {
+            "description": "Invoice inactive or payout onboarding required"
+          }
+        }
+      }
+    },
+    "/v1/projects/{projectId}/invoices/{invoiceId}/verify-external": {
+      "post": {
+        "operationId": "verifyStudioProjectExternalPayment",
+        "summary": "Manager-only verification of external settlement (distinct from Stripe GMV and Orphestra revenue)",
+        "security": [
+          {
+            "manageToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invoiceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "eventId": {
+                    "type": "string"
+                  },
+                  "amountCents": {
+                    "type": "integer"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "default": "USD"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "External payment recorded"
+          },
+          "403": {
+            "description": "Manager role required"
           }
         }
       }

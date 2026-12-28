@@ -42,6 +42,17 @@ Connect Claude, ChatGPT, Cursor, or Antigravity to handle the business side of r
 
 ---
 
+## Studio Project Workflows (Album Mastering · Two Reference Tracks)
+
+Run a full mixing or mastering job from first quote to final master alongside WeTransfer, Dropbox, or Drive:
+
+- **`POST /api/orphestra/v1/payout-quote`** — single versioned (`2026-12-27.v1`) integer-cent payout calculator across calculator, quotes, delivery, invoices, API, and MCP.
+- **`GET /api/orphestra/v1/projects/templates`** — reusable templates (`album_mastering_two_ref`, `simple_delivery`, `deposit_first_intake`).
+- **`GET /api/orphestra/v1/projects/demo-fixture`** — isolated simulated 4-track EP demo (`$700` base; zero sends/charges).
+- **`POST /api/orphestra/v1/projects`** & **`/api/orphestra/v1/projects/:id/*`** — role-scoped project lifecycle (quote confirm/accept, intake & external receipt vs upload inspection, 2-reference pair & 50% invoice, no-cost exit before payment, balance gate, 5 collection revision passes, version/sequence-bound approval, independent QC, format exports, release receipt, and settings clone).
+- **MCP Tool `orphestra_get_project_status`** — read-only answer to *"What's holding up this album?"* (stage, next action, responsible role, due vs collected, lock reasons).
+- **MCP `orphestra_prepare_workflow` / `orphestra_execute_workflow`** — supports `album_mastering_project` and `project_action` with server-enforced confirmation (`confirmedByUser: true` + scoped `roleToken`).
+
 ## 2. One-Line Sound-Engineer & DAW Installer
 
 ```bash
@@ -64,7 +75,7 @@ curl -fsSL https://orphestra.io/cli/install.sh | bash -s -- --daw all --studio "
 | **OpenAPI 3.1 Spec** | [`openapi.json`](./openapi.json) |
 | **Zero-Dep ESM SDK + Types** | [`sdk/orphestra.mjs`](./sdk/orphestra.mjs) / [`sdk/orphestra.d.ts`](./sdk/orphestra.d.ts) |
 
-## 3. What's Inside (18 Tools)
+## 3. What's Inside (20 Tools)
 - Payment-gated 24-bit WAV mix/master deliveries & configurable studio quotes
 - Pre-session stem intake QC & upfront deposits
 - Silent `-90.3 dBFS` per-recipient audio watermarks, listener `%` focus radar & leak attribution (up to 50 contacts)

@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.orphestra/music-engine",
   "title": "Orphestra — All-Media Quote-to-Cash, C2PA Provenance & Rights Rails",
-  "description": "Zero-AI-training all-media infrastructure MCP server (19 tools; 17 in ?policy=openai; Glama A · 3.9/5.0; 100% creator IP retained). Audio & music Wave-1 beachhead live today (WAV/RF64/ADM BWF deep DSP QC, .zip stem QC, -90.3 dBFS leak tracing, pay-gated escrow, 10,000-bps splits, Ed25519 contracts) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media (MP4/MOV/WebM/MKV sniff live; Wave-2 PR #10 MP4/WebM/ID3 + Premiere/DaVinci markers in review; C2PA heuristic scan; 720p video WM metadata-only). Ladder: Free $0 (4.0% min $1), Legacy Founding Studio $19/mo (1.5% card cap $75 / ACH 1.0% cap $15), Creator Pro $29/mo (1.0% cap $75, break-even $966.67/mo), Studio & Agency $79/mo (3 seats, 0.75% cap $75), Platform API $399/mo (5K MU, 0.50% cap $100), Embedded Partner $1,999/mo (35K MU, 0.35% uncapped), Enterprise $8,500/mo list ($7,500/mo floor, 250K MU, 0.25% uncapped, BYO-S3/R2).",
+  "description": "Zero-AI-training all-media infrastructure MCP server (20 tools; 18 in ?policy=openai; Glama A · 3.9/5.0; 100% creator IP retained). Audio & music Wave-1 beachhead live today (WAV/RF64/ADM BWF deep DSP QC, .zip stem QC, -90.3 dBFS leak tracing, two-reference album mastering projects, unified payout quotes, pay-gated escrow, 10,000-bps splits, Ed25519 contracts) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media (MP4/MOV/WebM/MKV sniff live; Wave-2 MP4/WebM/ID3 + Premiere/DaVinci markers; C2PA heuristic scan; 720p video WM metadata-only). Ladder: Free $0 (4.0% min $1), Legacy Founding Studio $19/mo (1.5% card cap $75 / ACH 1.0% cap $15), Creator Pro $29/mo (1.0% cap $75, break-even $966.67/mo), Studio & Agency $79/mo (3 seats, 0.75% cap $75), Platform API $399/mo (5K MU, 0.50% cap $100), Embedded Partner $1,999/mo (35K MU, 0.35% uncapped), Enterprise $8,500/mo list ($7,500/mo floor, 250K MU, 0.25% uncapped, BYO-S3/R2).",
   "version": "1.8.2",
   "websiteUrl": "https://orphestra.io/developers",
   "remotes": [
@@ -52,8 +52,8 @@
     "manualPurgeSupported": true
   },
   "toolCount": {
-    "default": 19,
-    "openaiPolicy": 17,
+    "default": 20,
+    "openaiPolicy": 18,
     "glamaScore": "A · 3.9/5.0"
   },
   "pricingLadder": {
