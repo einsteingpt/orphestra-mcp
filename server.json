@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.orphestra/music-engine",
   "title": "Orphestra",
-  "description": "Lock unpaid mixes until paid, sign split sheets & beat licenses, trace leaks & check WAVs.",
+  "description": "Payment-gated 24-bit WAV delivery, local audio QC, split sheets, beat licenses & leak tracing.",
   "websiteUrl": "https://orphestra.io/developers",
   "icons": [
     {
       "src": "https://orphestra.io/assets/orphestra-stripe-icon.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": ["256x256"]
     }
   ],
   "repository": {
@@ -28,7 +28,7 @@
       "environmentVariables": [
         {
           "name": "ORPHESTRA_API_KEY",
-          "description": "Optional free developer sandbox or Creator Pro API key for audio watermarking and lower escrow fee endpoints.",
+          "description": "Optional free developer sandbox or Creator Pro API key for audio watermarking and lower platform fee endpoints.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

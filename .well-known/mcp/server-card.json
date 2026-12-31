@@ -1,0 +1,62 @@
+{
+  "serverInfo": {
+    "name": "orphestra-music-engine",
+    "title": "Orphestra",
+    "version": "1.8.2",
+    "description": "Payment-gated 24-bit WAV delivery, local-first audio QC, silent per-recipient watermarking, 100.00% split sheets, and Ed25519 e-sign envelopes (20 MCP tools; 18 under ?policy=openai).",
+    "homepage": "https://orphestra.io/developers",
+    "repository": "https://github.com/einsteingpt/orphestra-mcp",
+    "license": "MIT",
+    "contact": "jesse@orphestra.io"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://orphestra.io/api/orphestra/mcp",
+    "policyVariants": {
+      "default": {
+        "url": "https://orphestra.io/api/orphestra/mcp",
+        "toolCount": 20
+      },
+      "openai": {
+        "url": "https://orphestra.io/api/orphestra/mcp?policy=openai",
+        "toolCount": 18
+      }
+    }
+  },
+  "protocolVersions": [
+    "2026-01-26",
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "requiredForReadOnlyTools": false,
+    "schemes": [
+      "bearer",
+      "apiKey"
+    ],
+    "oauthMetadataUrl": "https://orphestra.io/.well-known/oauth-protected-resource",
+    "sandboxKeyAllowance": "50 Media Units/mo (50 audio files), $0"
+  },
+  "trust": {
+    "aiTraining": false,
+    "creatorIpRetainedPct": 100,
+    "privacyUrl": "https://orphestra.io/privacy",
+    "termsUrl": "https://orphestra.io/terms",
+    "securityUrl": "https://orphestra.io/security",
+    "benchmarksUrl": "https://orphestra.io/developers#benchmarks",
+    "glamaUrl": "https://glama.ai/mcp/servers/einsteingpt/orphestra-mcp",
+    "openapiUrl": "https://orphestra.io/openapi.json"
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "name": "Orphestra — All-Media Quote-to-Cash, C2PA Provenance & Rights Rails",
-  "description": "Zero-AI-training all-media quote-to-cash, provenance & rights infrastructure (20 live MCP tools; 18 in ?policy=openai; Glama A · 3.9/5.0; 100% creator IP retained). Audio & music Wave-1 beachhead live today (WAV/RF64/ADM BWF deep DSP QC, .zip stem QC, -90.3 dBFS leak tracing, two-reference album mastering projects, unified payout quotes, pay-gated escrow, 10,000-bps splits, Ed25519 contracts) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media. Honest scope: MP4/MOV/WebM/MKV sniff live; C2PA is heuristic metadata/box scan (not X.509/COSE signing); 720p video WM is metadata-only.",
+  "name": "Orphestra \u2014 All-Media Quote-to-Cash, C2PA Provenance & Rights Rails",
+  "description": "Zero-AI-training all-media quote-to-cash, provenance & rights infrastructure (20 live MCP tools; 18 in ?policy=openai; 100% creator IP retained). Audio & music Wave-1 beachhead live today (WAV/RF64/ADM BWF deep DSP QC, .zip stem QC, -90.3 dBFS leak tracing, two-reference album mastering projects, unified payout quotes, payment-gated delivery, 10,000-bps splits, Ed25519 contracts) expanding to video/film, podcasts, photography, 3D/game bundles, docs & AI-generated media. Honest scope: MP4/MOV/WebM/MKV sniff live; C2PA is heuristic metadata/box scan (not X.509/COSE signing); 720p video WM is metadata-only.",
   "url": "https://orphestra.io",
   "version": "1.8.2",
   "documentationUrl": "https://orphestra.io/developers",
@@ -20,7 +20,13 @@
     "localZeroUploadTools": true,
     "statelessEmbedDiskRetention": false,
     "escrowRoomEncryption": "Cloudflare R2 (AES-256 at rest, $0 egress)",
-    "escrowRoomRetentionTtlDays": [7, 30, 60, 90, 180],
+    "escrowRoomRetentionTtlDays": [
+      7,
+      30,
+      60,
+      90,
+      180
+    ],
     "escrowRoomMaxRetentionDays": 180,
     "enterpriseByoStorage": "BYO-S3/R2",
     "manualPurgeSupported": true,
@@ -28,13 +34,13 @@
     "termsUrl": "https://orphestra.io/terms"
   },
   "selectionGuide": {
-    "bestFor": "All-media quote-to-cash, provenance & rights rails (audio/music Wave-1 live; video/film, podcasts, photography, 3D/game bundles, docs & AI media roadmap) combining -90.3 dBFS audio leak tracing, two-reference album mastering workflows, unified payout quotes, pay-gated escrow, 10,000-bps splits, and Ed25519 contracts in one API/MCP (20 tools; 18 in ?policy=openai; Glama A · 3.9/5.0).",
+    "bestFor": "All-media quote-to-cash, provenance & rights rails (audio/music Wave-1 live; video/film, podcasts, photography, 3D/game bundles, docs & AI media roadmap) combining -90.3 dBFS audio leak tracing, two-reference album mastering workflows, unified payout quotes, payment-gated delivery, 10,000-bps splits, and Ed25519 contracts in one API/MCP (20 tools; 18 in ?policy=openai).",
     "scopeDisclosure": {
       "wave1Live": "Deep DSP QC on WAV/RF64/ADM BWF, .zip stem EOCD/bomb QC, MP4/MOV/WebM/MKV container sniffing, GSW2/GSWM audio watermarking, Ed25519 ORPH RIFF chunks & contracts.",
       "wave2InReview": "PR #10 (in review) adds MP4/WebM/ID3 header parsing + Premiere/DaVinci markers.",
       "notClaimedYet": "C2PA is heuristic metadata/box scan only (no X.509/COSE signing); 720p video watermark is metadata-only (no pixel overlay); image/doc/3D deep parsers pending Wave 3."
     },
-    "pricingSummary": "Free $0 (4.0% card min $1; ACH 1.5% cap $25) | Release QC Pack $4.99 one-time | Legacy Founding Studio $19/mo (12-mo lock, $5K/mo GMV cap, 1.5% card min $0.50 cap $75, ACH 1.0% cap $15, break-even $760/mo vs Free) | Creator Pro $29/mo or $290/yr (1.0% cap $75, ACH 0.8% cap $15, break-even $966.67/mo vs Free / $2,000/mo vs Founding) | Studio & Agency $79/mo (3 seats + $25/extra, 0.75% cap $75) | Platform API $399/mo (5K MU, 0.50% cap $100) | Embedded Partner $1,999/mo (35K MU, 0.35% uncapped) | Enterprise $8,500/mo list ($7,500/mo floor, 250K MU, 0.25% uncapped, BYO-S3/R2). All escrow fees strictly net of Stripe processing passed to buyer.",
+    "pricingSummary": "Free $0 (4.0% card min $1; ACH 1.5% cap $25) | Release QC Pack $4.99 one-time | Legacy Founding Studio $19/mo (12-mo lock, $5K/mo GMV cap, 1.5% card min $0.50 cap $75, ACH 1.0% cap $15, break-even $760/mo vs Free) | Creator Pro $29/mo or $290/yr (1.0% min $0.50 cap $75, ACH 0.8% cap $15, break-even $966.67/mo vs Free / $2,000/mo vs Founding) | Studio & Agency $79/mo (3 seats + $25/extra, 0.75% cap $75) | Platform API $399/mo (5K MU, 0.50% cap $100) | Embedded Partner $1,999/mo (35K MU, 0.35% uncapped) | Enterprise $8,500/mo list ($7,500/mo floor, 250K MU, 0.25% uncapped, BYO-S3/R2). All escrow fees strictly net of Stripe processing passed to buyer.",
     "alternatives": {
       "aiSpeechDeepfakeDetection": "AudioSeal (MIT), WavMark, or PerTh",
       "offlineGplCliOnly": "audiowmark (GPLv3+)",
@@ -96,7 +102,7 @@
     {
       "id": "render_and_esign_music_contracts",
       "name": "Vector PDF 1.4 Music Contracts & Ed25519 Multi-Party E-Signatures",
-      "description": "Generate and execute Paid Master Releases (17 U.S.C. § 204(a)), Beat Licenses, Studio Deal Memos, One-Stop Spec Sheets, Split Sheets, and § 512(c)(3) DMCA packets.",
+      "description": "Generate and execute Paid Master Releases (17 U.S.C. \u00a7 204(a)), Beat Licenses, Studio Deal Memos, One-Stop Spec Sheets, Split Sheets, and \u00a7 512(c)(3) DMCA packets.",
       "tags": [
         "contracts",
         "pdf",
@@ -146,5 +152,7 @@
         "invoicing"
       ]
     }
-  ]
+  ],
+  "glamaUrl": "https://glama.ai/mcp/servers/einsteingpt/orphestra-mcp",
+  "securityUrl": "https://orphestra.io/security"
 }
